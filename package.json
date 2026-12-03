@@ -1,0 +1,81 @@
+{
+  "name": "claude-code-ko",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "1.0.0",
+  "publisher": "afy0817",
+  "license": "MIT",
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/afy0817/claude-code-ko.git"
+  },
+  "bugs": {
+    "url": "https://github.com/afy0817/claude-code-ko/issues"
+  },
+  "homepage": "https://github.com/afy0817/claude-code-ko#readme",
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "claude",
+    "claude-code",
+    "korean",
+    "한국어",
+    "l10n",
+    "i18n",
+    "translation"
+  ],
+  "engines": {
+    "vscode": "^1.94.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeCodeKo.apply",
+        "title": "%cmd.apply%"
+      },
+      {
+        "command": "claudeCodeKo.revert",
+        "title": "%cmd.revert%"
+      },
+      {
+        "command": "claudeCodeKo.status",
+        "title": "%cmd.status%"
+      },
+      {
+        "command": "claudeCodeKo.extractUntranslated",
+        "title": "%cmd.extract%"
+      }
+    ],
+    "configuration": {
+      "title": "%config.title%",
+      "properties": {
+        "claudeCodeKo.autoApply": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.autoApply%"
+        },
+        "claudeCodeKo.forceKoreanMenusInEnglishIde": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.forceKoreanMenusInEnglishIde%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "apply": "node core/cli.js apply",
+    "revert": "node core/cli.js revert",
+    "status": "node core/cli.js status",
+    "extract": "node core/cli.js extract",
+    "package": "node scripts/build-vsix.mjs"
+  },
+  "dependencies": {
+    "acorn": "^8.14.0"
+  }
+}

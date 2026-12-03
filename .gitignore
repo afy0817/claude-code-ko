@@ -1,0 +1,9 @@
+.claude/*
+!.claude/settings.json
+.agent/
+AGENTS.md
+node_modules/
+work/
+dist/
+*.vsix
+.DS_Store

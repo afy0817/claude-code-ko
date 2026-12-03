@@ -1,0 +1,12 @@
+.git/**
+.github/**
+.claude/**
+.agent/**
+AGENTS.md
+work/**
+dist/**
+scripts/**
+*.vsix
+.DS_Store
+.gitignore
+data/GLOSSARY.md

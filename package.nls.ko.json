@@ -1,0 +1,11 @@
+{
+  "displayName": "Claude Code 한국어 패치 (비공식)",
+  "description": "설치된 Anthropic Claude Code 확장의 메뉴, 설정, 웹뷰 UI 및 알림을 로컬에서 한국어로 패치하고 업데이트 시 자동으로 재적용합니다.",
+  "cmd.apply": "Claude Code 한국어: 패치 적용",
+  "cmd.revert": "Claude Code 한국어: 원본으로 되돌리기",
+  "cmd.status": "Claude Code 한국어: 패치 상태 확인",
+  "cmd.extract": "Claude Code 한국어: 미번역 문구 추출",
+  "config.title": "Claude Code 한국어 패치",
+  "config.autoApply": "Anthropic Claude Code 확장이 업데이트되면 한국어 패치를 자동으로 재적용합니다.",
+  "config.forceKoreanMenusInEnglishIde": "IDE 표시 언어가 한국어가 아니어도 Claude Code 메뉴와 설정을 한국어로 표시합니다."
+}

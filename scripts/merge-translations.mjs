@@ -12,37 +12,25 @@ const DEST = path.join(ROOT, "data", "translations.json");
 const WALKTHROUGH_KO = {
   "step1.md": `![Claude Code 시작하기](welcome.png)
 
-**Claude Code는 VS Code 안에서 바로 코드를 작성, 편집, 이해할 수 있도록 돕습니다.**
-
-Claude는 파일을 읽고, 코드를 수정하고, 터미널 명령을 실행하며, 복잡한 코드베이스를 탐색할 수 있습니다. 맥락을 이해하고 든든한 동료처럼 함께 작업합니다.
-
 터미널 환경을 선호하시나요? 명령 팔레트에서 **Claude Code: 터미널에서 열기**를 실행하거나 설정에서 기본값으로 켤 수 있습니다.
 `,
   "step2.md": `![Claude Code 열기](click.png)
-
-**편집기 오른쪽 상단의 주황색 Claude 아이콘을 클릭하세요.**
 `,
   "step3.md": `![Claude와 대화하기](chat.png)
 
-**질문하거나 변경을 요청하고, 코드 이해에 도움을 받아 보세요.**
-
-메시지 입력란에 내용을 적고 Enter를 누르세요. Claude는 다음과 같은 작업을 도울 수 있습니다.
+Claude는 다음과 같은 작업을 도울 수 있습니다.
 
 - 코드 동작 설명
 - 버그 및 오류 수정
 - 새 기능 작성
 - 기존 코드 리팩터링
 - 터미널 명령 실행
-
-**@**를 사용해 특정 파일이나 폴더를 컨텍스트로 멘션할 수 있습니다. 편집기에서 코드를 선택한 상태로 Claude에게 질문할 수도 있습니다.
 `,
   "step4.md": `![세션 관리](past.png)
 
-**언제든지 세션 기록을 탐색하고 새 세션을 시작할 수 있습니다.**
+세션은 자동으로 저장되므로 언제든 중단한 지점부터 이어서 작업할 수 있습니다.
 
-세션은 자동으로 저장됩니다. 상단의 **세션 기록** 버튼을 클릭하거나 **/resume**을 입력해 이전 세션을 살펴보고 이어서 작업하세요.
-
-새로 시작하려면 **새 세션** 버튼을 클릭하세요. 설정(\`claudeCode.enableNewConversationShortcut\`)에서 **Ctrl+N** / **Cmd+N** 단축키를 켤 수도 있습니다.
+설정(\`claudeCode.enableNewConversationShortcut\`)에서 새 세션용 **Ctrl+N** / **Cmd+N** 단축키를 켤 수도 있습니다.
 `,
 };
 
@@ -216,8 +204,8 @@ const EXTRA_EXTENSION_STRICT = {
 
 const finalDict = {
   meta: {
-    sourceVersion: "2.1.335",
-    dictVersion: "1.0.0",
+    sourceVersion: "2.1.336",
+    dictVersion: "1.1.0",
     generatedAt: new Date().toISOString(),
   },
   packageJson,

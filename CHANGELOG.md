@@ -1,0 +1,35 @@
+# 변경 이력 (Changelog)
+
+이 파일은 `claude-code-ko` 확장의 주요 변경 사항을 기록합니다.
+
+## [1.1.0] - 2026-12-04
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.336** 기준 미번역 문구 261건 전수 반영 (`data/translations.json` 2,976개 → 3,237개 항목)
+  - `package.json`: 신규 명령어 3건(`Mark Session as Unread`, `Rename Session Tab`, `Add Session Tab to Group`), 개편된 설정 설명 13건, 둘러보기 단계 설명 3건 반영 (미번역 0건)
+  - `extension.js`: 상태 표시줄 · 알림 · 세션 분기 · diff 변경 요약 · 음성 받아쓰기 안내 30건 반영
+  - `webview/index.js`: 누락 항목(`Restart Claude`, `${0} hook`) 및 v2.1.336 신규 UI 문구 212건 반영
+- `CHANGELOG.md` 추가 및 VSIX 패키지 Changelog 애셋 포함
+
+### 변경
+- `walkthrough` (`step1.md`~`step4.md`) 번역을 v2.1.336 원본 구조에 맞춰 간결하게 동기화 (`package.json` 단계 설명과의 중복 제거)
+- `PATCHER_VERSION` 및 `meta.dictVersion`을 `1.1.0`으로 갱신
+
+### 수정
+- **명령 팔레트 한국어 검색 불가 수정**: `package.nls.json`의 명령어(`Claude Code 한국어: 패치 적용`, `원본으로 되돌리기`, `패치 상태 확인`, `미번역 문구 추출`)와 설정 항목 기본값을 한국어로 통일해, 확장 설치·업데이트 직후(창 재로드 전)나 영어 UI IDE에서도 명령 팔레트에서 한국어로 바로 검색되도록 수정
+- **웹뷰 슬래시 명령어 런타임 번역 보강**: `UI_PROP_KEYS`에 `menuDescription`을 추가하고, `registerActions`로 등록되는 CLI 슬래시 명령어(`description`, `menuDescription`)에도 런타임 번역 헬퍼(`__CCKO_TR`)가 주입되도록 수정
+
+## [1.0.1] - 2026-12-04
+
+### 추가
+- `v*` 태그 push 시 구문·사전 무결성 검사, VSIX 빌드, Open VSX 배포, GitHub Release 생성을 자동 수행하는 GitHub Actions 워크플로우(`.github/workflows/release.yml`) 추가
+
+### 변경
+- Open VSX 등록 완료에 맞춰 `README.md`의 수동 설치 및 사용 방법 섹션 정리
+
+## [1.0.0] - 2026-12-03
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.335** 대상 로컬 한국어 UI 패치 확장 및 독립 CLI 초판 출시 (2,976개 번역 항목)
+- Acorn AST 기반 안전 치환(`package.json`, `extension.js`, `webview/index.js`, `resources/walkthrough/*.md`), 치환 후 구문 재파싱 검증, SHA-256 원본 백업 및 원클릭 복구 지원
+- IDE 시작 시 · `anthropic.claude-code` 업데이트 감지 시(`vscode.extensions.onDidChange`) 자동 재적용 및 macOS 선택적 `LaunchAgent` 스크립트 제공

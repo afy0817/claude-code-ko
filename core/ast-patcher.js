@@ -7,6 +7,7 @@ const UI_PROP_KEYS = new Set([
   "label",
   "title",
   "description",
+  "menuDescription",
   "placeholder",
   "placeHolder",
   "aria-label",
@@ -690,16 +691,33 @@ function patchJsBundle(code, dictSection, options = {}) {
   // Optional lightweight runtime description translator for CLI-provided slash commands in webview
   let runtimeInjected = false;
   if (runtimeSlashDict && Object.keys(runtimeSlashDict).length > 0) {
-    const targetRe = /registerAction\(\{([^}]*?)description:([a-zA-Z_$][\w$]*)\.description/g;
-    if (/registerAction\(\{([^}]*?)description:([a-zA-Z_$][\w$]*)\.description/.test(patched)) {
+    const registerActionRe = /registerAction\(\{([^}]*?)description:([a-zA-Z_$][\w$]*)\.description/g;
+    const registerActionsRe =
+      /description:([a-zA-Z_$][\w$]*)\(([a-zA-Z_$][\w$]*)\.description\),menuDescription:\1\(\2\.menuDescription\)/g;
+    const hasActionMatch = registerActionRe.test(patched);
+    registerActionRe.lastIndex = 0;
+    const hasActionsMatch = registerActionsRe.test(patched);
+    registerActionsRe.lastIndex = 0;
+
+    if (hasActionMatch || hasActionsMatch) {
       const dictLiteral = JSON.stringify(runtimeSlashDict)
         .replace(/\u2028/g, "\\u2028")
         .replace(/\u2029/g, "\\u2029");
-      patched = patched.replace(
-        targetRe,
-        "registerAction({$1description:(__CCKO_SLASH[$2.description]??$2.description)",
-      );
-      patched = `var __CCKO_SLASH=${dictLiteral};\n` + patched;
+      if (hasActionMatch) {
+        patched = patched.replace(
+          registerActionRe,
+          "registerAction({$1description:(__CCKO_SLASH[$2.description]??$2.description)",
+        );
+      }
+      if (hasActionsMatch) {
+        patched = patched.replace(
+          registerActionsRe,
+          "description:__CCKO_TR($1($2.description)),menuDescription:__CCKO_TR($1($2.menuDescription))",
+        );
+      }
+      patched =
+        `var __CCKO_SLASH=${dictLiteral};function __CCKO_TR(s){return typeof s==="string"?(__CCKO_SLASH[s]??s):s;}\n` +
+        patched;
       runtimeInjected = true;
     }
   }

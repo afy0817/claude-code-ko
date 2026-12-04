@@ -13,6 +13,7 @@ Claude Code가 업데이트되면서 새로 추가된 영문 메뉴나 미번역
 
 - [미번역 · 오역 제보하기 (GitHub Issues)](https://github.com/afy0817/claude-code-ko/issues/new?template=untranslated.md)
 - [전체 이슈 목록 보기](https://github.com/afy0817/claude-code-ko/issues)
+- [변경 이력 보기 (CHANGELOG.md)](https://github.com/afy0817/claude-code-ko/blob/main/CHANGELOG.md)
 
 명령 팔레트(`Cmd+Shift+P` / `Ctrl+Shift+P`)에서 **`Claude Code 한국어: 미번역 문구 추출`** 을 실행하면 현재 설치된 Claude Code 버전에서 번역되지 않은 문구가 JSON으로 열립니다. 그 내용을 그대로 이슈에 붙여넣어 주시면 빠르게 반영할 수 있습니다.
 
@@ -40,7 +41,7 @@ Claude Code가 업데이트되면서 새로 추가된 영문 메뉴나 미번역
 
 ## English Summary
 
-This unofficial extension applies a local Korean UI translation patch to the installed `anthropic.claude-code` extension using Acorn AST parsing, backs up original files with SHA-256 verification, and automatically reapplies the patch whenever `anthropic.claude-code` updates. No proprietary Anthropic code or binaries are bundled. Run **Claude Code Korean: Revert to Original** at any time to restore the exact original files.
+This unofficial extension applies a local Korean UI translation patch to the installed `anthropic.claude-code` extension using Acorn AST parsing, backs up original files with SHA-256 verification, and automatically reapplies the patch whenever `anthropic.claude-code` updates. No proprietary Anthropic code or binaries are bundled. Run **Claude Code 한국어: 원본으로 되돌리기** (Revert to Original) at any time to restore the exact original files.
 
 Found untranslated strings or translation issues after a Claude Code update? Please report them on [GitHub Issues](https://github.com/afy0817/claude-code-ko/issues/new?template=untranslated.md).
 

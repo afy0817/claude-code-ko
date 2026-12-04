@@ -22,6 +22,7 @@ const FILES = [
   "package.nls.ko.json",
   "extension.js",
   "README.md",
+  "CHANGELOG.md",
   "LICENSE",
   "resources/icon.png",
   "core/ast-patcher.js",
@@ -88,6 +89,7 @@ const vsixManifestXml = `<?xml version="1.0" encoding="utf-8"?>
   <Assets>
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true" />
+    <Asset Type="Microsoft.VisualStudio.Services.Content.Changelog" Path="extension/CHANGELOG.md" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/resources/icon.png" Addressable="true" />
   </Assets>

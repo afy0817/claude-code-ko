@@ -1,11 +1,11 @@
 {
   "displayName": "Claude Code Korean Patch (Unofficial)",
   "description": "Applies a local Korean UI translation patch to the installed Anthropic Claude Code extension and automatically reapplies it after updates.",
-  "cmd.apply": "Claude Code Korean: Apply Korean Patch",
-  "cmd.revert": "Claude Code Korean: Revert to Original",
-  "cmd.status": "Claude Code Korean: Show Patch Status",
-  "cmd.extract": "Claude Code Korean: Extract Untranslated Strings",
-  "config.title": "Claude Code Korean Patch",
-  "config.autoApply": "Automatically reapply the Korean UI patch when Anthropic Claude Code is updated.",
-  "config.forceKoreanMenusInEnglishIde": "Show Korean Claude Code menus and settings even when the IDE display language is not Korean."
+  "cmd.apply": "Claude Code 한국어: 패치 적용",
+  "cmd.revert": "Claude Code 한국어: 원본으로 되돌리기",
+  "cmd.status": "Claude Code 한국어: 패치 상태 확인",
+  "cmd.extract": "Claude Code 한국어: 미번역 문구 추출",
+  "config.title": "Claude Code 한국어 패치",
+  "config.autoApply": "Anthropic Claude Code 확장이 업데이트되면 한국어 패치를 자동으로 재적용합니다.",
+  "config.forceKoreanMenusInEnglishIde": "IDE 표시 언어가 한국어가 아니어도 Claude Code 메뉴와 설정을 한국어로 표시합니다."
 }

@@ -1,0 +1,127 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Verify tag matches package.json version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PKG_VERSION="$(node -p 'require("./package.json").version')"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "::error::Tag version ($TAG_VERSION) does not match package.json version ($PKG_VERSION)"
+            exit 1
+          fi
+          echo "VERSION=$PKG_VERSION" >> "$GITHUB_ENV"
+
+      - name: Install runtime dependencies
+        run: npm install --omit=dev --no-audit --no-fund
+
+      - name: Check JS syntax
+        run: |
+          node --check \
+            extension.js \
+            core/ast-patcher.js \
+            core/patch-manager.js \
+            core/cli.js \
+            scripts/build-vsix.mjs \
+            scripts/merge-translations.mjs \
+            scripts/prepare-chunks.mjs \
+            scripts/validate-chunk.mjs
+
+      - name: Verify translations.json integrity
+        run: |
+          node --input-type=commonjs << 'EOF'
+          const fs = require("node:fs");
+          const d = JSON.parse(fs.readFileSync("data/translations.json", "utf8"));
+          const ph = (s) => [...s.matchAll(/\$\{(\d+)\}/g)].map((m) => Number(m[1])).sort((a, b) => a - b);
+          const urls = (s) => [...s.matchAll(/https?:\/\/[^\s)>"'`]+/g)].map((m) => m[0]);
+          const hasCjk = (s) => /[\u3040-\u30ff\u4e00-\u9fff]/.test(s);
+          const hasEmoji = (s) => /\p{Extended_Pictographic}/u.test(s);
+          const errors = [];
+
+          function checkSection(name, obj, { forbidSingleWord = false } = {}) {
+            for (const [en, ko] of Object.entries(obj || {})) {
+              if (typeof ko !== "string" || ko.trim().length === 0) {
+                errors.push(`[${name}] 빈 번역: ${en}`);
+                continue;
+              }
+              const sp = ph(en), dp = ph(ko);
+              if (sp.length !== dp.length || sp.some((v, i) => v !== dp[i])) {
+                errors.push(`[${name}] 플레이스홀더 불일치: ${en} -> ${ko}`);
+              }
+              for (const u of urls(en)) {
+                if (!ko.includes(u)) errors.push(`[${name}] URL 누락 (${u}): ${en}`);
+              }
+              if (hasCjk(ko) && !hasCjk(en)) errors.push(`[${name}] 일본어/한자 포함: ${ko}`);
+              if (hasEmoji(ko) && !hasEmoji(en)) errors.push(`[${name}] 이모지 포함: ${ko}`);
+              if (forbidSingleWord) {
+                const wc = en.trim().split(/\s+/).length;
+                if (wc < 2 && !/[.!?…]$/.test(en.trim())) {
+                  errors.push(`[${name}] 1단어 범용 토큰 금지: ${en}`);
+                }
+              }
+            }
+          }
+
+          checkSection("packageJson", d.packageJson);
+          checkSection("walkthrough", d.walkthrough);
+          checkSection("extension.strict", d.extension?.strict);
+          checkSection("extension.any", d.extension?.any, { forbidSingleWord: true });
+          checkSection("extension.htmlSnippets", d.extension?.htmlSnippets);
+          checkSection("webview.strict", d.webview?.strict);
+          checkSection("webview.any", d.webview?.any, { forbidSingleWord: true });
+          checkSection("runtimeSlash", d.runtimeSlash);
+
+          if (errors.length > 0) {
+            console.error(errors.slice(0, 30).join("\n"));
+            console.error(`총 오류: ${errors.length}건`);
+            process.exit(1);
+          }
+          console.log("OK: translations.json 무결성 검사 통과");
+          EOF
+
+      - name: Build and verify VSIX package
+        run: |
+          npm run package
+          VSIX_PATH="dist/$(node -p 'const p = require("./package.json"); `${p.publisher}.${p.name}-${p.version}.vsix`')"
+          test -f "$VSIX_PATH"
+          python3 -m zipfile -l "$VSIX_PATH"
+          echo "VSIX_PATH=$VSIX_PATH" >> "$GITHUB_ENV"
+
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -z "$OVSX_PAT" ]; then
+            echo "::error::OVSX_PAT repository secret is not configured."
+            exit 1
+          fi
+          npx -y ovsx publish "$VSIX_PATH" -p "$OVSX_PAT"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: Claude Code 한국어 패치 ${{ github.ref_name }}
+          generate_release_notes: true
+          files: ${{ env.VSIX_PATH }}
+          fail_on_unmatched_files: true
+          make_latest: true

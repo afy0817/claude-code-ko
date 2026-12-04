@@ -38,48 +38,6 @@ Claude Code가 업데이트되면서 새로 추가된 영문 메뉴나 미번역
 
 ---
 
-## 설치 및 사용 방법
-
-### 1. VS Code / Antigravity IDE / Cursor 확장으로 설치 (macOS · Windows · Linux 공용)
-
-- **Open VSX**에서 `afy0817.claude-code-ko`를 검색해 설치하거나,
-- 빌드된 `.vsix` 파일로 직접 설치합니다.
-
-```bash
-# Antigravity IDE
-antigravity-ide --install-extension dist/afy0817.claude-code-ko-1.0.0.vsix
-
-# VS Code (Windows PowerShell / macOS / Linux)
-code --install-extension dist/afy0817.claude-code-ko-1.0.0.vsix
-```
-
-설치 후 최초 1회 확인 알림에서 **적용 및 자동 재적용 허용**을 누르면 바로 패치되며, **창 다시 로드**를 누르면 한국어 UI가 반영됩니다.
-
-### 2. 명령 팔레트 커맨드
-
-- `Claude Code 한국어: 패치 적용` — 현재 설치된 Claude Code 확장에 한국어 패치를 즉시 적용
-- `Claude Code 한국어: 원본으로 되돌리기` — 백업된 원본 파일로 복구
-- `Claude Code 한국어: 패치 상태 확인` — 패치 여부, 치환 건수, 백업 경로 확인
-- `Claude Code 한국어: 미번역 문구 추출` — Claude Code 업데이트 후 새로 추가되거나 바뀐 영어 UI 문구를 JSON으로 추출
-
-### 3. CLI로 직접 실행 (macOS · Windows · Linux)
-
-```bash
-node core/cli.js apply     # 패치 적용
-node core/cli.js status    # 상태 확인
-node core/cli.js revert    # 원본 복구
-node core/cli.js extract   # 미번역 문구 추출
-```
-
-### 4. macOS 자동 감시 훅 (`LaunchAgent`)
-
-```bash
-bash scripts/install-launchagent.sh            # 설치
-bash scripts/install-launchagent.sh uninstall  # 해제
-```
-
----
-
 ## English Summary
 
 This unofficial extension applies a local Korean UI translation patch to the installed `anthropic.claude-code` extension using Acorn AST parsing, backs up original files with SHA-256 verification, and automatically reapplies the patch whenever `anthropic.claude-code` updates. No proprietary Anthropic code or binaries are bundled. Run **Claude Code Korean: Revert to Original** at any time to restore the exact original files.

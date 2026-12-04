@@ -2,7 +2,7 @@
   "name": "claude-code-ko",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "afy0817",
   "license": "MIT",
   "icon": "resources/icon.png",

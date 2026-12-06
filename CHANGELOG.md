@@ -2,6 +2,17 @@
 
 이 파일은 `claude-code-ko` 확장의 주요 변경 사항을 기록합니다.
 
+## [1.1.1] - 2026-12-07
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.337** 기준 신규 미번역 문구 15건 반영 (`data/translations.json` 3,237개 → 3,252개 항목)
+  - `package.json`: 세션 보기 제목 표시줄 신규 명령어 2건(`New Session`, `New Group`) 반영 (미번역 0건)
+  - `extension.js`: 외부 링크 명령·프롬프트 검토 안내 템플릿 2건 반영
+  - `webview/index.js`: 활성 세션 필터 레이블(`Active · ${0}`), 코드 리뷰 헤더 및 결과 요약(`Code review`, `Code review found no issues.`, `with no severity`, `, most severe first`), Glob/Grep 권한 입력 레이블(`pattern: `, `path: `), 프로젝트 사용 중 미전송 안내 2건, 대기 요청 안내 2건 반영
+
+### 변경
+- `PATCHER_VERSION` 및 `meta.dictVersion`을 `1.1.1`로, `meta.sourceVersion`을 `2.1.337`로 갱신
+
 ## [1.1.0] - 2026-12-04
 
 ### 추가

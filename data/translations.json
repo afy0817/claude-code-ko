@@ -1,8 +1,8 @@
 {
   "meta": {
-    "sourceVersion": "2.1.336",
-    "dictVersion": "1.1.0",
-    "generatedAt": "2026-12-04T07:52:21.193Z"
+    "sourceVersion": "2.1.337",
+    "dictVersion": "1.1.1",
+    "generatedAt": "2026-12-06T23:11:10.861Z"
   },
   "packageJson": {
     "Claude Code: Open in New Tab": "Claude Code: 새 탭에서 열기",
@@ -120,7 +120,9 @@
     "Activate the workspace’s Python environment, so that commands Claude runs use its `python` and `pip`. Changes apply to new and reopened sessions. Requires the [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) extension.": "Claude가 실행하는 명령이 작업 영역의 `python`과 `pip`를 사용하도록 Python 환경을 활성화합니다. 변경 사항은 새 세션과 다시 연 세션에 적용됩니다. [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) 확장이 필요합니다.",
     "Claude can read your files, make edits, run terminal commands, and help you navigate complex codebases.": "Claude는 파일을 읽고, 코드를 편집하고, 터미널 명령을 실행하며, 복잡한 코드베이스를 탐색할 수 있도록 돕습니다.",
     "Click the orange Claude icon in the top right corner of the editor, or press Alt+Y (Windows), Cmd+Escape (macOS), or Ctrl+Escape (Linux) to start a session or go back to your last one.\n[Open Claude Code](command:_claude-vscode.openFromWalkthrough)": "편집기 오른쪽 상단의 주황색 Claude 아이콘을 클릭하거나 Alt+Y(Windows), Cmd+Escape(macOS), Ctrl+Escape(Linux)를 눌러 새 세션을 시작하거나 마지막 세션으로 돌아가십시오.\n[Claude Code 열기](command:_claude-vscode.openFromWalkthrough)",
-    "Type a message and press Enter. Ask questions, request changes, or get help understanding your code. Use @ to mention files or folders for context, or select code first to ask about it.": "메시지를 입력하고 Enter를 누르십시오. 질문을 하거나, 변경을 요청하거나, 코드 이해에 도움을 받을 수 있습니다. @를 사용해 컨텍스트에 파일이나 폴더를 멘션하거나, 먼저 코드를 선택한 뒤 질문해 보십시오."
+    "Type a message and press Enter. Ask questions, request changes, or get help understanding your code. Use @ to mention files or folders for context, or select code first to ask about it.": "메시지를 입력하고 Enter를 누르십시오. 질문을 하거나, 변경을 요청하거나, 코드 이해에 도움을 받을 수 있습니다. @를 사용해 컨텍스트에 파일이나 폴더를 멘션하거나, 먼저 코드를 선택한 뒤 질문해 보십시오.",
+    "New Session": "새 세션",
+    "New Group": "새 그룹"
   },
   "walkthrough": {
     "step1.md": "![Claude Code 시작하기](welcome.png)\n\n터미널 환경을 선호하시나요? 명령 팔레트에서 **Claude Code: 터미널에서 열기**를 실행하거나 설정에서 기본값으로 켤 수 있습니다.\n",
@@ -710,7 +712,9 @@
       "Couldn’t open ${0}. Its path is in the Claude Code output logs.": "${0}을(를) 열 수 없습니다. 경로는 Claude Code 출력 로그에서 확인할 수 있습니다.",
       "Couldn’t find ${0}. It may have been moved or deleted.": "${0}을(를) 찾을 수 없습니다. 이동되었거나 삭제되었을 수 있습니다.",
       "Couldn’t finish signing out, so some credentials may remain on this computer. Try again.": "로그아웃을 완료하지 못해 이 컴퓨터에 일부 자격 증명이 남아 있을 수 있습니다. 다시 시도해 보십시오.",
-      "Couldn’t sign out. ${0}": "로그아웃할 수 없습니다. ${0}"
+      "Couldn’t sign out. ${0}": "로그아웃할 수 없습니다. ${0}",
+      "${0} from an external link (${1} characters). Scroll to review it all before you send it.": "외부 링크에서 온 ${0}입니다(${1}자). 전송하기 전에 스크롤하여 전체 내용을 검토하십시오.",
+      "${0} from an external link. Review it before you send it.": "외부 링크에서 온 ${0}입니다. 전송하기 전에 검토하십시오."
     },
     "htmlSnippets": {
       "<h1>Claude Code couldn’t load</h1>": "<h1>Claude Code를 불러올 수 없습니다</h1>",
@@ -2045,7 +2049,11 @@
       "No active sessions": "활성 세션 없음",
       "Clear filter": "필터 지우기",
       "In worktree": "워크트리 내",
-      "Open": "열기"
+      "Open": "열기",
+      "Active · ${0}": "활성 · ${0}",
+      "Code review": "코드 리뷰",
+      "pattern: ": "패턴: ",
+      "path: ": "경로: "
     },
     "any": {
       "Other text": "기타 텍스트",
@@ -3216,7 +3224,14 @@
       "a terminal": "터미널",
       "another VS Code window": "다른 VS Code 창",
       "another Claude process": "다른 Claude 프로세스",
-      "Filter cleared": "필터가 지워졌습니다"
+      "Filter cleared": "필터가 지워졌습니다",
+      "This message wasn’t sent, because another session was using this project. Send it again when the project is free.": "다른 세션이 이 프로젝트를 사용 중이어서 이 메시지가 전송되지 않았습니다. 프로젝트 사용이 끝나면 다시 보내 주세요.",
+      "These messages weren’t sent, because another session was using this project. Send them again when the project is free.": "다른 세션이 이 프로젝트를 사용 중이어서 이 메시지들이 전송되지 않았습니다. 프로젝트 사용이 끝나면 다시 보내 주세요.",
+      "A request is waiting. Finish or cancel your typing to answer.": "대기 중인 요청이 있습니다. 응답하려면 입력을 마치거나 취소하세요.",
+      "A request is waiting. Close the menu to answer.": "대기 중인 요청이 있습니다. 응답하려면 메뉴를 닫으세요.",
+      "Code review found no issues.": "코드 리뷰에서 문제가 발견되지 않았습니다.",
+      "with no severity": "심각도 없음",
+      ", most severe first": ", 심각도 높은 순"
     }
   },
   "runtimeSlash": {

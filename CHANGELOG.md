@@ -2,6 +2,21 @@
 
 이 파일은 `claude-code-ko` 확장의 주요 변경 사항을 기록합니다.
 
+## [1.1.2] - 2026-12-09
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.340** 기준 신규 · 변경 미번역 문구 315건 반영 (`data/translations.json` 3,252개 → 3,567개 항목)
+  - `package.json`: 세션 기록 · 세션 목록 컨텍스트 메뉴 · 프롬프트 이동 · 링크 명령어 27건 및 개편된 설정 설명 2건 반영 (총 158건 치환, 미번역 0건)
+  - `extension.js`: 음성 통화 상태 표시줄 · QuickPick · 오류 안내, 세션 삭제 확인 대화 상자, 폴더 신뢰 안내, Diff 탭 제목, 닫힌 탭 다시 열기 안내 등 96건 반영
+  - `webview/index.js`: 음성 통화 UI · 상태, 작업 제안 카드, 자동 모드 안내, 새 디자인 배너 · 메뉴 설명, 세션 내 찾기, 터미널 읽기 권한, MCP 입력 요청, 대기 메시지 · 되감기 · 로그인 안내 및 마일스톤 완료 문구 등 190건 추가 및 기존 `strict` 전용 12건 `any` 승격
+
+### 변경
+- `PATCHER_VERSION` 및 `meta.dictVersion`을 `1.1.2`로, `meta.sourceVersion`을 `2.1.340`으로 갱신
+
+### 수정
+- **`extension.js` 로딩 실패 HTML 스니펫 매칭 복구**: v2.1.340 번들에서 아포스트로피가 `\u2019` 리터럴로 이스케이프된 HTML 스니펫 2건이 누락되지 않도록 `htmlSnippets` 치환 시 비-ASCII 유니코드 이스케이프 폴백 매칭 추가 (9건 전체 치환 복구)
+- **`showQuickPick` 문자열 배열 비교식 쌍 치환 지원**: `findPairedComparisons`가 객체 `{ label }` 배열뿐 아니라 문자열 배열 인자(`showQuickPick(["End call", ...])`)와 반환값 비교식(`o === "End call"`)도 쌍으로 치환하도록 보강
+
 ## [1.1.1] - 2026-12-07
 
 ### 추가

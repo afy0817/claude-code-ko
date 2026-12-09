@@ -425,7 +425,10 @@ function findPairedComparisons(ast) {
       walk(node.arguments[0], [], (n, ancs) => {
         if (n.type === "Literal" && typeof n.value === "string") {
           const p = ancs[ancs.length - 1];
-          if (p?.type === "Property" && p.value === n && getPropName(p) === "label") {
+          if (
+            (p?.type === "Property" && p.value === n && getPropName(p) === "label") ||
+            p?.type === "ArrayExpression"
+          ) {
             btnLiterals.push(n);
           }
         }
@@ -680,11 +683,20 @@ function patchJsBundle(code, dictSection, options = {}) {
   let patched = renderSliceWithReplacements(code, 0, code.length, null, replacements);
 
   // Optional HTML template snippets (e.g. claude-load-failure-notice in extension.js)
+  const escapeNonAscii = (str) =>
+    str.replace(/[^\x00-\x7F]/g, (ch) => `\\u${ch.charCodeAt(0).toString(16).padStart(4, "0")}`);
   let replacedHtml = 0;
   for (const [enHtml, koHtml] of Object.entries(htmlSnippets)) {
-    if (enHtml && koHtml && enHtml !== koHtml && patched.includes(enHtml)) {
+    if (!enHtml || !koHtml || enHtml === koHtml) continue;
+    if (patched.includes(enHtml)) {
       patched = patched.split(enHtml).join(koHtml);
       replacedHtml++;
+    } else {
+      const escapedEnHtml = escapeNonAscii(enHtml);
+      if (escapedEnHtml !== enHtml && patched.includes(escapedEnHtml)) {
+        patched = patched.split(escapedEnHtml).join(koHtml);
+        replacedHtml++;
+      }
     }
   }
 

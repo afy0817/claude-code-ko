@@ -2,6 +2,17 @@
 
 이 파일은 `claude-code-ko` 확장의 주요 변경 사항을 기록합니다.
 
+## [1.1.3] - 2026-12-10
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.341** 기준 신규 · 변경 미번역 문구 41건 반영 (`data/translations.json` 3,567개 → 3,608개 항목)
+  - `package.json`: `claudeCode.claudeProcessWrapper` 설정 설명의 폴더 신뢰 폴백 안내 반영 (총 158건 치환, 미번역 0건)
+  - `extension.js`: 환경 변수 잔존 로그아웃 안내, 폴더 신뢰 확인 실패 상세 · 프로세스 래퍼 · 비신뢰 시 세션 미시작 통합 안내, 초기화 훅 미집계 시간 템플릿 확장 7건 반영
+  - `webview/index.js`: 세션 태그 다이얼로그(`/tags`) 전체 UI, 붙여넣기 첨부(`Pasted text`, `Attached Pasted text`, `Attached ${0}`), 프롬프트 · 붙여넣기 길이 초과 개편 문구, 첨부 미복원 · 미전송 · 계정 전환 사본 안내 개편 문구, 에이전트 실패 툴팁, 세션 내 검색 범위 안내, 요청 이동 힌트 · 요청 접근성 접두사 33건 추가 및 기존 `Searching…`을 `webview.any`로 승격
+
+### 변경
+- `PATCHER_VERSION` 및 `meta.dictVersion`을 `1.1.3`으로, `meta.sourceVersion`을 `2.1.341`로 갱신
+
 ## [1.1.2] - 2026-12-09
 
 ### 추가

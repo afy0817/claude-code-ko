@@ -1,8 +1,8 @@
 {
   "meta": {
-    "sourceVersion": "2.1.341",
-    "dictVersion": "1.1.3",
-    "generatedAt": "2026-12-10T00:02:35.961Z"
+    "sourceVersion": "2.1.345",
+    "dictVersion": "1.1.4",
+    "generatedAt": "2026-12-11T00:16:04.109Z"
   },
   "packageJson": {
     "Claude Code: Open in New Tab": "Claude Code: 새 탭에서 열기",
@@ -385,7 +385,8 @@
       "Ungrouped": "그룹 없음",
       "Move to group": "그룹으로 이동",
       "This version of ${0} can’t show Claude in the Secondary Side Bar, so it opens in the Activity Bar.": "이 버전의 ${0}에서는 보조 사이드바에 Claude를 표시할 수 없어 활동 표시줄에서 엽니다.",
-      "Signed out, but ${0} is still set. Claude Code may use it until you unset it and restart VS Code.": "로그아웃되었지만 ${0}이(가) 여전히 설정되어 있습니다. 해제하고 VS Code를 다시 시작할 때까지 Claude Code가 이를 사용할 수 있습니다."
+      "Signed out, but ${0} is still set. Claude Code may use it until you unset it and restart VS Code.": "로그아웃되었지만 ${0}이(가) 여전히 설정되어 있습니다. 해제하고 VS Code를 다시 시작할 때까지 Claude Code가 이를 사용할 수 있습니다.",
+      "Signed out, but ${0} is still set. Claude Code may use it until you unset it and restart your editor.": "로그아웃되었지만 ${0}이(가) 여전히 설정되어 있습니다. 해제하고 편집기를 다시 시작할 때까지 Claude Code가 이를 사용할 수 있습니다."
     },
     "any": {
       "An extension error was not caught. The \"Claude VSCode\" output channel has the details": "처리되지 않은 확장 오류가 발생했습니다. 자세한 내용은 \"Claude VSCode\" 출력 채널에서 확인하십시오",
@@ -847,7 +848,15 @@
       "Make sure claudeCode.claudeProcessWrapper passes its arguments to an up-to-date Claude Code.": "claudeCode.claudeProcessWrapper가 최신 Claude Code에 인수를 전달하는지 확인하십시오.",
       "If you don’t trust it, Claude Code doesn’t start a session in this folder. To be asked again, choose Review trust in the Claude Code panel or reload the window.": "신뢰하지 않으면 Claude Code는 이 폴더에서 세션을 시작하지 않습니다. 다시 확인하려면 Claude Code 패널에서 신뢰 검토를 선택하거나 창을 다시 로드하십시오.",
       "Not counted: ${0} ${1} in which Claude Code reported a ${2}${3} hook running.": "제외된 시간: Claude Code가 ${2}${3} 훅 실행을 보고한 ${0} ${1}.",
-      "sign-in command or a ": "로그인 명령어 또는 "
+      "sign-in command or a ": "로그인 명령어 또는 ",
+      "Claude Code's own requests to Anthropic, such as usage events, may fail behind a TLS-inspecting proxy.": "사용량 이벤트 등 Claude Code 자체의 Anthropic 요청이 TLS 검사 프록시 환경에서 실패할 수 있습니다.",
+      "One of Claude Code's own requests to Anthropic, such as usage events, failed": "사용량 이벤트 등 Claude Code 자체의 Anthropic 요청 중 하나가 실패했습니다",
+      "Claude Code isn’t running in this session. Try again.": "이 세션에서 Claude Code가 실행되고 있지 않습니다. 다시 시도하십시오.",
+      "This session’s Claude Code refused the dictation request. Dictation must be turned on for the account. Claude Code must be as new as this extension. Claude Code must be started with CLAUDE_CODE_ENTRYPOINT=claude-vscode, which a process wrapper (claudeCode.claudeProcessWrapper) may not pass on. You can update Claude Code, or make the wrapper keep that variable.": "이 세션의 Claude Code가 받아쓰기 요청을 거부했습니다. 계정에서 받아쓰기가 켜져 있어야 하며, Claude Code 버전이 이 확장 이상이어야 합니다. 또한 Claude Code가 CLAUDE_CODE_ENTRYPOINT=claude-vscode로 시작되어야 하는데, 프로세스 래퍼(claudeCode.claudeProcessWrapper)가 이 변수를 전달하지 않을 수 있습니다. Claude Code를 업데이트하거나 래퍼가 해당 변수를 유지하도록 설정하십시오.",
+      "Claude Code doesn’t dictate in an editor that a Claude Code session started (CLAUDE_CODE_LAUNCHED_BY_SESSION_IDS is set). Start the editor outside that session.": "Claude Code 세션에서 시작한 편집기에서는 받아쓰기를 사용할 수 없습니다(CLAUDE_CODE_LAUNCHED_BY_SESSION_IDS가 설정됨). 해당 세션 밖에서 편집기를 시작하십시오.",
+      "Claude Code doesn’t dictate in this container.": "이 컨테이너에서는 Claude Code 받아쓰기를 사용할 수 없습니다.",
+      "Claude Code doesn’t dictate where another app started it with that app’s sign-in (CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST and CLAUDE_CODE_HOST_AUTH_ENV_VAR are set).": "다른 앱이 해당 앱의 로그인으로 시작한 환경에서는 Claude Code 받아쓰기를 사용할 수 없습니다(CLAUDE_CODE_PROVIDER_MANAGED_BY_HOST 및 CLAUDE_CODE_HOST_AUTH_ENV_VAR가 설정됨).",
+      "No audio detected from microphone. Check that the correct input device is selected and unmuted, and that your editor has microphone access.": "마이크에서 오디오가 감지되지 않았습니다. 올바른 입력 장치가 선택되고 음소거가 해제되어 있으며 편집기에 마이크 접근 권한이 있는지 확인하십시오."
     },
     "htmlSnippets": {
       "<h1>Claude Code couldn’t load</h1>": "<h1>Claude Code를 불러올 수 없습니다</h1>",
@@ -1301,7 +1310,6 @@
       "Use plan mode to talk through big changes before a commit. Press": "커밋 전에 큰 변경 사항을 논의하려면 계획 모드를 사용하세요.",
       "to switch modes.": "로 모드를 전환합니다.",
       "You’ve come to the absolutely right place!": "딱 맞는 곳에 오셨습니다!",
-      "Needs input": "입력 필요",
       "In the background${0}": "백그라운드${0}",
       "Continue": "계속",
       "Turning on Remote Control…": "원격 제어를 켜는 중…",
@@ -2269,7 +2277,15 @@
       "Clear tags": "태그 지우기",
       "${0} values of ${1}": "${1}의 값 ${0}",
       "Clear ${0}": "${0} 지우기",
-      " Older ${0} are not searched": " 이전 ${0} 항목은 검색되지 않습니다"
+      " Older ${0} are not searched": " 이전 ${0} 항목은 검색되지 않습니다",
+      "Scroll to the end of the ${0} before approving it.": "승인하기 전에 ${0} 끝까지 스크롤하십시오.",
+      "Yes": "예",
+      "No, it was wrong": "아니요, 잘못되었습니다",
+      "Add details": "세부 정보 추가",
+      "This project’s memories moved to a Claude account, so Claude isn’t using this memory folder. See Settings on claude.ai, or /memory in a terminal.": "이 프로젝트의 메모리가 Claude 계정으로 이동되어 Claude가 이 메모리 폴더를 사용하지 않고 있습니다. claude.ai 설정 또는 터미널의 /memory를 확인하십시오.",
+      "Subscribe to ${0} events from the MCP server ${1}?": "MCP 서버 ${1}의 ${0} 이벤트를 구독하시겠습니까?",
+      "${0}% of context remaining${1}.": "컨텍스트가 ${0}% 남았습니다${1}.",
+      "Your organization uses it to track costs.": "조직에서 비용을 추적하는 데 사용합니다."
     },
     "any": {
       "Other text": "기타 텍스트",
@@ -3587,7 +3603,28 @@
       "Your organization’s tags don’t have any values yet. If you expected some, ask your admin.": "조직의 태그에 아직 값이 없습니다. 값이 있어야 하는 경우 관리자에게 문의하십시오.",
       "A session can have up to ${0} tags. Clear one to add another.": "세션에는 태그를 최대 ${0}개까지 설정할 수 있습니다. 다른 태그를 추가하려면 기존 태그를 하나 지우십시오.",
       "See more": "더 보기",
-      "See all": "모두 보기"
+      "See all": "모두 보기",
+      "Waiting on background work": "백그라운드 작업 대기 중",
+      "Open again": "다시 열기",
+      "${0} on claude.ai": "claude.ai에서 ${0}",
+      "Was this block right?": "이 차단이 적절했습니까?",
+      "Sends your answer and this call’s IDs to Anthropic to review the block.": "차단 검토를 위해 응답과 이 호출의 ID를 Anthropic에 전송합니다.",
+      "Marked as ${0}. Thanks.": "${0}(으)로 표시되었습니다. 감사합니다.",
+      "Send /rewind to go back, or start a new session.": "이전으로 돌아가려면 /rewind를 전송하거나 새 세션을 시작하십시오.",
+      "Your API key works here only after you approve it. Start the Claude Code CLI (install it if needed) in a terminal where ANTHROPIC_API_KEY is set, and approve the key it shows if that key is yours. If it doesn’t ask, turn on “Use custom API key” in its /config.": "API 키는 승인한 후에만 여기에서 작동합니다. ANTHROPIC_API_KEY가 설정된 터미널에서 Claude Code CLI를 시작(필요한 경우 설치)하고, 표시된 키가 본인의 키인 경우 승인하십시오. 승인 메시지가 나타나지 않으면 /config에서 “Use custom API key”를 켜십시오.",
+      "${0} Then send your message again.": "${0} 그런 다음 메시지를 다시 전송하십시오.",
+      "${0} Then select Cancel and send your message again. Or sign in below.": "${0} 그런 다음 취소를 선택하고 메시지를 다시 전송하십시오. 또는 아래에서 로그인하십시오.",
+      "Select Add in your browser to finish.": "완료하려면 브라우저에서 Add를 선택하십시오.",
+      "Select Update in your browser to finish.": "완료하려면 브라우저에서 Update를 선택하십시오.",
+      "Select Undo in your browser to finish.": "완료하려면 브라우저에서 Undo를 선택하십시오.",
+      "Enter now says No": "이제 Enter 키가 아니요를 선택합니다",
+      " until auto-compact": " (자동 압축까지)",
+      "Choose ${0} to send": "전송할 ${0} 선택",
+      "Choose tags to send": "전송할 태그 선택",
+      "Couldn’t set your organization’s tags, so this message goes without them. Run /tags to add them to your next message.": "조직의 태그를 설정할 수 없어 태그 없이 이 메시지를 전송합니다. 다음 메시지에 태그를 추가하려면 /tags를 실행하십시오.",
+      "A tag your organization requires has no values yet, so this message goes without it.": "조직에서 필수로 지정한 태그에 아직 값이 없어 해당 태그 없이 이 메시지를 전송합니다.",
+      "${0} may already be at the latest version; its released versions couldn't be checked.": "${0} 플러그인은 이미 최신 버전일 수 있습니다. 출시된 버전을 확인할 수 없습니다.",
+      "Needs input": "입력 필요"
     }
   },
   "runtimeSlash": {

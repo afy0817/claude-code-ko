@@ -7,7 +7,7 @@ const crypto = require("node:crypto");
 const { patchJsBundle, patchPackageJson, extractUntranslatedJs } = require("./ast-patcher");
 
 const MARKER_FILENAME = ".claude-code-ko.json";
-const PATCHER_VERSION = "1.1.3";
+const PATCHER_VERSION = "1.1.4";
 const DEFAULT_DICT_PATH = path.join(__dirname, "..", "data", "translations.json");
 
 function sha256(bufOrStr) {

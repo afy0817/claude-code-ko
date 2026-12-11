@@ -204,8 +204,8 @@ const EXTRA_EXTENSION_STRICT = {
 
 const finalDict = {
   meta: {
-    sourceVersion: "2.1.341",
-    dictVersion: "1.1.3",
+    sourceVersion: "2.1.345",
+    dictVersion: "1.1.4",
     generatedAt: new Date().toISOString(),
   },
   packageJson,

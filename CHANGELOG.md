@@ -2,6 +2,16 @@
 
 이 파일은 `claude-code-ko` 확장의 주요 변경 사항을 기록합니다.
 
+## [1.1.4] - 2026-12-11
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.345** 기준 신규 · 변경 미번역 문구 37건 반영 (`data/translations.json` 3,608개 → 3,645개 항목)
+  - `extension.js`: 편집기 재시작 환경 변수 로그아웃 안내, TLS 검사 프록시 사용량 이벤트 경고 개편 문구, 받아쓰기 세션 미실행 · 거부 · 컨테이너 · 호스트 인증 · 마이크 음소거 확인 안내 9건 반영
+  - `webview/index.js`: 자동 모드 차단 평가(`Was this block right?` · `Yes` · `No, it was wrong` · `Add details` · `Marked as ${0}. Thanks.`), claude.ai 환경설정 제안(`Open again` · `${0} on claude.ai` · 브라우저 완료 안내 3건), API 키 CLI 승인 안내 3건, 세션 태그 전송 모달 · 조직 비용 추적 · 태그 설정 실패 안내 5건, MCP 이벤트 구독 요청, 메모리 Claude 계정 이동 안내, 컨텍스트 잔여량 개편 문구(` until auto-compact` 분리), 승인 전 끝까지 스크롤 일반화 문구, `/rewind` 안내, 백그라운드 작업 대기 상태, 플러그인 출시 버전 확인 실패, 스크린 리더 안내(`Enter now says No`) 28건 추가 및 기존 `Needs input`을 `webview.any`로 승격
+
+### 변경
+- `PATCHER_VERSION` 및 `meta.dictVersion`을 `1.1.4`로, `meta.sourceVersion`을 `2.1.345`로 갱신
+
 ## [1.1.3] - 2026-12-10
 
 ### 추가

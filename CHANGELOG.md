@@ -2,6 +2,18 @@
 
 이 파일은 `claude-code-ko` 확장의 주요 변경 사항을 기록합니다.
 
+## [1.1.5] - 2026-12-15
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.347** 기준 신규 · 변경 미번역 문구 53건 반영 (`data/translations.json` 3,645개 → 3,698개 항목)
+  - `package.json`: `claudeCode.transcriptWidth` 설정 설명 및 너비 옵션 설명 3건 반영 (총 162건 치환, 미번역 0건)
+  - `extension.js`: 베어 Git 저장소 브랜치 전환 안내, 미전송 텍스트 · 첨부 미복원 문구 2건, 원격 · 로컬 Claude Code Voice · 절전 · ALSA · OS · 애드온 복사 · macOS 데스크톱 · 오디오 연결 끊김 음성 통화 오류 10건, MCP 서버 위험 링크 · 입력 취소 경고 2건, Diff 변경 적용 실패 알림 및 버튼(`Open your version`, `Dismiss`) 3건 반영
+  - `webview/index.js`: CodeHost 본인 계정 권한 요청(`Resolve as you` · `Comment as you` · `Re-run as you` · `Reply as you`, `Resolve thread ` · ` again on ` · `Post this ` · `, as you?`), 이전 메시지 불러오기 UI(`Show older messages` · `Loading older messages…` · 상태 안내 3건), MCP 서버 입력 · 링크 열기 요청 및 사칭 경고 · 버튼(`Open in browser` · `I’m done, continue`), 셸 명령 미추적 알림, 폴더 메모리 Claude 계정 이동 안내 개편, 백업 실패 복원 제외 안내 · 되감기 건너뛰기 사유 설명, 프롬프트 캐시 만료 후 비용 안내, 권한 요청 재시도 허용 문구 확장, 세션 라벨 툴팁 확장, 훅 차단 대상 일반화(`A hook blocked ${0}` · `the prompt`), 세션 삭제 버튼 툴팁, 음성 입력 상태(`Listening…` · `Starting…`) 31건 추가 및 기존 `Switch model`을 `webview.any`로 승격
+
+### 변경
+- `PATCHER_VERSION` 및 `meta.dictVersion`을 `1.1.5`로, `meta.sourceVersion`을 `2.1.347`로 갱신
+- CodeHost 재실행 요청(`Run <check> again on <repo>, as you?`)과 기존 터미널 실행 링크(`Run claude in terminal`)가 모두 자연스럽게 표시되도록 `webview.strict`의 `Run ` · ` in terminal` 번역을 보정
+
 ## [1.1.4] - 2026-12-11
 
 ### 추가

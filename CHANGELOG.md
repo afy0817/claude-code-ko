@@ -2,6 +2,19 @@
 
 이 파일은 `claude-code-ko` 확장의 주요 변경 사항을 기록합니다.
 
+## [1.1.6] - 2026-12-16
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.348** 기준 신규 · 변경 미번역 문구 11건 반영 (`data/translations.json` 3,698개 → 3,709개 항목)
+  - `extension.js`: 세션 데이터 삭제 실패 오류 알림(`Couldn’t delete some session data: ${0}`) 1건 추가 및 로그아웃 알림 상수화로 인해 누락된 2건(`Signed out of Claude`, `Signed out, but ${0} is still set…`)을 `extension.any`로 승격
+  - `webview/index.js`: 원격 제어 연결 끊김 안내 및 세션별 끄기 메뉴(`Remote Control disconnected · …`, `Turn off Remote Control for this session`, `Stop this session from reconnecting to claude.ai/code`), Diff 탭 저장 버전 적용 안내(`Choosing Yes applies the version you saved in the diff tab.`), 2단계 코드 리뷰 상태·결과 문구(`Took a first look`, `Second look didn’t finish`, `No important findings`), 변경 사항 셸 명령 추적 개편 안내 2건(`No changes found. Some shell commands aren’t tracked.`, `May miss some files…`), 전송된 텍스트 보기 버튼 툴팁(`Show the text that was sent`) 10건 반영
+
+### 변경
+- `PATCHER_VERSION` 및 `meta.dictVersion`을 `1.1.6`으로, `meta.sourceVersion`을 `2.1.348`로 갱신
+
+### 수정
+- **UI 대화상자 상수 변수 AST 탐지 보강**: v2.1.348에서 로그아웃 알림의 1단어 버튼(`Dismiss`) 등이 `var ySt = "Dismiss"` 형태로 상수 추출되면서 `strict` 치환에서 누락되던 문제를 해결하기 위해, `core/ast-patcher.js`에 `findUiBoundConstants`를 추가해 `showInformationMessage` · `showWarningMessage` · `showErrorMessage` · `showQuickPick` · `showNotification` 인자(및 반환값 비교식)에만 쓰이는 불변 문자열 상수를 `strict` UI 컨텍스트로 안전하게 인식하도록 보강
+
 ## [1.1.5] - 2026-12-15
 
 ### 추가

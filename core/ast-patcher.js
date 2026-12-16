@@ -401,22 +401,21 @@ function classifyUiContext(node, ancestors) {
   return null;
 }
 
+const UI_DIALOG_METHODS = new Set([
+  "showInformationMessage",
+  "showWarningMessage",
+  "showErrorMessage",
+  "showQuickPick",
+  "showNotification",
+]);
+
 function findPairedComparisons(ast) {
   const pairedLiterals = new Set();
 
   walk(ast, [], (node, ancestors) => {
     if (node.type !== "CallExpression") return;
     const cname = getCalleeName(node);
-    if (
-      !cname ||
-      ![
-        "showInformationMessage",
-        "showWarningMessage",
-        "showErrorMessage",
-        "showQuickPick",
-        "showNotification",
-      ].includes(cname)
-    ) {
+    if (!cname || !UI_DIALOG_METHODS.has(cname)) {
       return;
     }
 
@@ -463,6 +462,113 @@ function findPairedComparisons(ast) {
   });
 
   return pairedLiterals;
+}
+
+function findUiBoundConstants(ast) {
+  const decls = new Map();
+  const blockedNames = new Set();
+
+  walk(ast, [], (node) => {
+    if (node.type === "VariableDeclarator" && node.id.type === "Identifier") {
+      const name = node.id.name;
+      if (decls.has(name)) {
+        blockedNames.add(name);
+      } else if (node.init && node.init.type === "Literal" && typeof node.init.value === "string") {
+        decls.set(name, { literalNode: node.init, idNode: node.id });
+      } else {
+        blockedNames.add(name);
+      }
+    } else if (
+      node.type === "FunctionDeclaration" ||
+      node.type === "FunctionExpression" ||
+      node.type === "ArrowFunctionExpression"
+    ) {
+      if (node.id?.type === "Identifier") blockedNames.add(node.id.name);
+      for (const p of node.params || []) {
+        walk(p, [], (pn) => {
+          if (pn.type === "Identifier") blockedNames.add(pn.name);
+        });
+      }
+    } else if (node.type === "ClassDeclaration" || node.type === "ClassExpression") {
+      if (node.id?.type === "Identifier") blockedNames.add(node.id.name);
+    } else if (node.type === "CatchClause" && node.param) {
+      walk(node.param, [], (pn) => {
+        if (pn.type === "Identifier") blockedNames.add(pn.name);
+      });
+    } else if (
+      node.type === "ImportSpecifier" ||
+      node.type === "ImportDefaultSpecifier" ||
+      node.type === "ImportNamespaceSpecifier"
+    ) {
+      if (node.local?.type === "Identifier") blockedNames.add(node.local.name);
+    }
+  });
+
+  for (const name of blockedNames) decls.delete(name);
+
+  const usage = new Map();
+  for (const name of decls.keys()) usage.set(name, { uiCall: 0, other: 0 });
+
+  walk(ast, [], (node, ancestors) => {
+    if (node.type !== "Identifier") return;
+    const info = decls.get(node.name);
+    if (!info || node === info.idNode) return;
+
+    const parent = ancestors[ancestors.length - 1];
+    if (parent?.type === "MemberExpression" && !parent.computed && parent.property === node) return;
+    if (parent?.type === "Property" && !parent.computed && parent.key === node && !parent.shorthand) return;
+    if (
+      (parent?.type === "MethodDefinition" || parent?.type === "PropertyDefinition") &&
+      !parent.computed &&
+      parent.key === node
+    ) {
+      return;
+    }
+    if (parent?.type === "LabeledStatement" && parent.label === node) return;
+
+    const u = usage.get(node.name);
+    if ((parent?.type === "AssignmentExpression" && parent.left === node) || parent?.type === "UpdateExpression") {
+      u.other++;
+      return;
+    }
+
+    let curr = node;
+    let isUiArg = false;
+    let isEqCmp = false;
+    for (let i = ancestors.length - 1; i >= 0; i--) {
+      const anc = ancestors[i];
+      if (
+        anc.type === "ArrayExpression" ||
+        anc.type === "SpreadElement" ||
+        (anc.type === "ConditionalExpression" && (anc.consequent === curr || anc.alternate === curr)) ||
+        (anc.type === "LogicalExpression" && (anc.left === curr || anc.right === curr))
+      ) {
+        curr = anc;
+        continue;
+      }
+      if (anc.type === "CallExpression" && anc.arguments.includes(curr)) {
+        const cname = getCalleeName(anc);
+        if (cname && UI_DIALOG_METHODS.has(cname)) {
+          isUiArg = true;
+        }
+      } else if (anc.type === "BinaryExpression" && ["===", "!==", "==", "!="].includes(anc.operator)) {
+        isEqCmp = true;
+      }
+      break;
+    }
+
+    if (isUiArg) u.uiCall++;
+    else if (!isEqCmp) u.other++;
+  });
+
+  const matched = new Set();
+  for (const [name, info] of decls.entries()) {
+    const u = usage.get(name);
+    if (u.uiCall > 0 && u.other === 0) {
+      matched.add(info.literalNode);
+    }
+  }
+  return matched;
 }
 
 function looksLikeNoise(str) {
@@ -610,6 +716,7 @@ function patchJsBundle(code, dictSection, options = {}) {
 
   const ast = parseJs(code);
   const pairedComparisons = findPairedComparisons(ast);
+  const uiBoundConstants = findUiBoundConstants(ast);
 
   const replacements = [];
   let replacedStrict = 0;
@@ -632,7 +739,9 @@ function patchJsBundle(code, dictSection, options = {}) {
 
     if (isInsideUnsafeContext(node, ancestors)) return;
 
-    const ctx = classifyUiContext(node, ancestors);
+    const ctx =
+      classifyUiContext(node, ancestors) ||
+      (node.type === "Literal" && uiBoundConstants.has(node) ? "const:ui-dialog" : null);
 
     if (node.type === "Literal") {
       const val = node.value;
@@ -757,6 +866,7 @@ function extractUntranslatedJs(code, dictSection) {
   const strictDict = dictSection?.strict || {};
   const anyDict = dictSection?.any || {};
   const ast = parseJs(code);
+  const uiBoundConstants = findUiBoundConstants(ast);
   const untranslated = new Map();
 
   walk(ast, [], (node, ancestors) => {
@@ -764,7 +874,9 @@ function extractUntranslatedJs(code, dictSection) {
     if (node.type === "Literal" && typeof node.value !== "string") return;
     if (isInsideUnsafeContext(node, ancestors)) return;
 
-    const ctx = classifyUiContext(node, ancestors);
+    const ctx =
+      classifyUiContext(node, ancestors) ||
+      (node.type === "Literal" && uiBoundConstants.has(node) ? "const:ui-dialog" : null);
     if (!ctx) return;
 
     if (node.type === "Literal") {
@@ -889,6 +1001,7 @@ module.exports = {
   classifyUiContext,
   isInsideUnsafeContext,
   findPairedComparisons,
+  findUiBoundConstants,
   looksLikeNoise,
   looksLikeTemplateNoise,
   placeholdersMatch,

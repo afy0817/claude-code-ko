@@ -1,8 +1,8 @@
 {
   "meta": {
-    "sourceVersion": "2.1.348",
-    "dictVersion": "1.1.6",
-    "generatedAt": "2026-12-16T04:25:46.520Z"
+    "sourceVersion": "2.1.351",
+    "dictVersion": "1.1.7",
+    "generatedAt": "2026-12-17T00:24:28.108Z"
   },
   "packageJson": {
     "Claude Code: Open in New Tab": "Claude Code: 새 탭에서 열기",
@@ -156,7 +156,9 @@
     "How wide messages and the message box can get. Applies to the new look only.": "메시지와 메시지 입력창의 최대 너비를 설정합니다. 새 디자인에만 적용됩니다.",
     "Up to 768 pixels.": "최대 768픽셀입니다.",
     "Up to 960 pixels.": "최대 960픽셀입니다.",
-    "Up to 1280 pixels, with diffs side by side when there is room.": "최대 1280픽셀이며, 공간이 충분할 때 Diff를 나란히 표시합니다."
+    "Up to 1280 pixels, with diffs side by side when there is room.": "최대 1280픽셀이며, 공간이 충분할 때 Diff를 나란히 표시합니다.",
+    "How wide messages, plans and the message box can get. Applies to the new look only.": "메시지, 계획, 메시지 입력창의 최대 너비를 설정합니다. 새 디자인에만 적용됩니다.",
+    "As wide as the panel or tab, with diffs side by side when there is room. The message box gets up to 680 pixels.": "패널이나 탭 너비에 맞추며, 공간이 충분할 때 Diff를 나란히 표시합니다. 메시지 입력창은 최대 680픽셀까지 넓어집니다."
   },
   "walkthrough": {
     "step1.md": "![Claude Code 시작하기](welcome.png)\n\n터미널 환경을 선호하시나요? 명령 팔레트에서 **Claude Code: 터미널에서 열기**를 실행하거나 설정에서 기본값으로 켤 수 있습니다.\n",
@@ -296,7 +298,6 @@
       "Anthropic's agentic coding tool": "Anthropic의 에이전트형 코딩 도구",
       "End the other session": "다른 세션 종료",
       "The sign-in timed out.": "로그인 시간이 초과되었습니다.",
-      "The sign-in ended before it finished (${0}). Try again.": "로그인이 완료되기 전에 종료되었습니다(${0}). 다시 시도하십시오.",
       "Save this choice for every session?": "이 선택을 모든 세션에 저장하시겠습니까?",
       "Messages from any sender will reach Claude without your review until you remove \"crossSessionInbound\" from your user settings file.": "사용자 설정 파일에서 \"crossSessionInbound\"를 제거할 때까지 모든 발신자의 메시지가 검토 없이 Claude에 전달됩니다.",
       "The command to accept is no longer available. Try again to see it.": "수락할 명령을 더 이상 사용할 수 없습니다. 다시 시도하여 확인하십시오.",
@@ -879,7 +880,8 @@
       "Couldn’t apply the changes you made in the diff of ${0}.": "${0}의 Diff에서 수정한 변경 사항을 적용할 수 없습니다.",
       "Signed out of Claude": "Claude에서 로그아웃되었습니다",
       "Signed out, but ${0} is still set. Claude Code may use it until you unset it and restart your editor.": "로그아웃되었지만 ${0}이(가) 여전히 설정되어 있습니다. 해제하고 편집기를 다시 시작할 때까지 Claude Code가 이를 사용할 수 있습니다.",
-      "Couldn’t delete some session data: ${0}": "일부 세션 데이터를 삭제할 수 없습니다: ${0}"
+      "Couldn’t delete some session data: ${0}": "일부 세션 데이터를 삭제할 수 없습니다: ${0}",
+      "The sign-in ended before it finished (${0}). Try again.": "로그인이 완료되기 전에 종료되었습니다(${0}). 다시 시도하십시오."
     },
     "htmlSnippets": {
       "<h1>Claude Code couldn’t load</h1>": "<h1>Claude Code를 불러올 수 없습니다</h1>",
@@ -2155,7 +2157,6 @@
       "The session as plain text, ${0} characters.": "일반 텍스트 형식의 세션, ${0}자.",
       "Compacted turns are left out.": "압축된 턴은 제외됩니다.",
       "Lets Claude keep notes between sessions. Sets the default for all projects.": "Claude가 세션 간에 메모를 유지할 수 있도록 합니다. 모든 프로젝트의 기본값으로 설정됩니다.",
-      "Delete memory": "메모리 삭제",
       "Site permissions are set in the Chrome extension. They control which sites Claude can browse, click, and type on.": "사이트 권한은 Chrome 확장에서 설정합니다. Claude가 탐색, 클릭, 입력할 수 있는 사이트를 제어합니다.",
       "Conversation only": "대화만",
       "Code only": "코드만",
@@ -2327,7 +2328,21 @@
       "Second look didn’t finish": "2차 검토가 완료되지 않았습니다",
       "Turn off Remote Control for this session": "이 세션의 원격 제어 끄기",
       "Stop this session from reconnecting to claude.ai/code": "이 세션이 claude.ai/code에 다시 연결되지 않도록 중지",
-      "Show the text that was sent": "전송된 텍스트 보기"
+      "Show the text that was sent": "전송된 텍스트 보기",
+      "Didn’t run ${0}": "${0}을(를) 실행하지 않았습니다",
+      "Nothing was sent. Read the notice in the form before you send again.": "전송된 내용이 없습니다. 다시 전송하기 전에 양식의 안내를 읽어 주십시오.",
+      "Claude Code restarted after a crash.": "충돌 후 Claude Code가 다시 시작되었습니다.",
+      "Run this command outside the sandbox?": "샌드박스 외부에서 이 명령을 실행하시겠습니까?",
+      "Allow this request?": "이 요청을 허용하시겠습니까?",
+      "Checking whether a report can be sent…": "보고서를 보낼 수 있는지 확인하는 중…",
+      "Describe the issue": "문제를 설명하세요",
+      "No MCP servers loaded": "로드된 MCP 서버가 없습니다",
+      "Fix the config, then start a new session.": "구성을 수정한 다음 새 세션을 시작하십시오.",
+      "Delete ": "다음 ",
+      " deleted from your Claude account, for every computer and cloud session that uses ": " — Claude 계정에서 삭제되며, 이를 사용하는 모든 컴퓨터와 클라우드 세션에서도 함께 삭제됩니다 — ",
+      ". Local copies on your computers stay.": ". 이 컴퓨터의 로컬 사본은 유지됩니다.",
+      "1 task still running · Claude will continue when it finishes": "작업 1개가 계속 실행 중입니다 · 완료되면 Claude가 계속 진행합니다",
+      "${0} tasks still running · Claude will continue when one finishes": "작업 ${0}개가 계속 실행 중입니다 · 하나가 완료되면 Claude가 계속 진행합니다"
     },
     "any": {
       "Other text": "기타 텍스트",
@@ -3688,7 +3703,29 @@
       "Remote Control disconnected · To keep it from reconnecting, turn it off in the / menu": "원격 제어 연결 끊김 · 다시 연결되지 않게 하려면 / 메뉴에서 끄세요",
       "Choosing Yes applies the version you saved in the diff tab.": "예를 선택하면 Diff 탭에 저장한 버전이 적용됩니다.",
       "No important findings": "중요한 발견 항목 없음",
-      "May miss some files, mainly those changed by shell commands, and may include changes made outside this session.": "일부 파일(주로 셸 명령으로 변경된 파일)이 누락될 수 있으며, 이 세션 외부에서 이루어진 변경 사항이 포함될 수 있습니다."
+      "May miss some files, mainly those changed by shell commands, and may include changes made outside this session.": "일부 파일(주로 셸 명령으로 변경된 파일)이 누락될 수 있으며, 이 세션 외부에서 이루어진 변경 사항이 포함될 수 있습니다.",
+      "Delete memory": "메모리 삭제",
+      "Claude Code stopped unexpectedly and will try to continue. If it doesn’t, send a message.": "Claude Code가 예기치 않게 중지되었으며 계속 진행을 시도합니다. 진행되지 않으면 메시지를 보내세요.",
+      "a queued action": "대기 중인 작업",
+      "Continuing the interrupted step.": "중단된 단계를 이어서 진행합니다.",
+      "Replied in chat": "채팅으로 응답함",
+      "Check memory": "메모리 확인",
+      "Check chat memory": "채팅 메모리 확인",
+      "Read memory": "메모리 읽기",
+      "Read chat memory": "채팅 메모리 읽기",
+      "Update memory": "메모리 업데이트",
+      "Check a preference": "환경설정 확인",
+      "Add to memory": "메모리에 추가",
+      "this memory": "메모리를 삭제하시겠습니까",
+      "these memories": "메모리들을 삭제하시겠습니까",
+      "twice to stop": "두 번 눌러 중지",
+      "to stop": "키로 중지",
+      "Voice call reconnecting${0}": "음성 통화 다시 연결 중${0}",
+      ", microphone muted": ", 마이크 음소거됨",
+      "Installed elsewhere": "다른 위치에 설치됨",
+      "Version: ${0}": "버전: ${0}",
+      "Scope: ${0}": "범위: ${0}",
+      "${0} spent": "${0} 사용됨"
     }
   },
   "runtimeSlash": {

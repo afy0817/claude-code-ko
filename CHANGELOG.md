@@ -2,6 +2,17 @@
 
 이 파일은 `claude-code-ko` 확장의 주요 변경 사항을 기록합니다.
 
+## [1.1.7] - 2026-12-17
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.351** 기준 신규 · 변경 미번역 문구 37건 반영 (`data/translations.json` 3,709개 → 3,746개 항목)
+  - `package.json`: `claudeCode.transcriptWidth` 설정의 `full` 너비 옵션 설명 추가 및 계획(plans) 포함 설명 개편 2건 반영 (총 163건 치환, 미번역 0건)
+  - `extension.js`: 독립형 Claude Design 로그인 제거 후 Cloud gateway 로그인 경로에 남은 `The sign-in ended before it finished (${0}). Try again.`를 `extension.any`로 승격해 치환 유지
+  - `webview/index.js`: 메모리 MCP 도구 카드 제목 7건(`Check memory`, `Check chat memory`, `Read memory`, `Read chat memory`, `Update memory`, `Check a preference`, `Add to memory`) 추가 및 `Delete memory`를 `webview.any`로 승격, 메모리 삭제 권한 요청 UI 5건(`Delete `, `this memory`, `these memories`, Claude 계정 삭제 · 로컬 사본 유지 안내), 충돌 후 재시작 · 자동 이어하기 안내 3건(`Claude Code stopped unexpectedly and will try to continue…`, `Claude Code restarted after a crash.`, `Continuing the interrupted step.`), 샌드박스 외부 명령 · 요청 허용 헤더 2건(`Run this command outside the sandbox?`, `Allow this request?`), 대기 작업 미실행 안내 2건(`Didn’t run ${0}`, `a queued action`), 피드백 양식 확인·안내 3건(`Nothing was sent. Read the notice in the form before you send again.`, `Checking whether a report can be sent…`, `Describe the issue`), MCP 서버 미로드 · 구성 수정 안내 2건(`No MCP servers loaded`, `Fix the config, then start a new session.`), 중지 단축키 힌트 개편 2건(`twice to stop`, `to stop`), 음성 통화 재연결 상태 2건(`Voice call reconnecting${0}`, `, microphone muted`), 실행 중 작업 배너 2건(`1 task still running…`, `${0} tasks still running…`), 채팅 응답 상태(`Replied in chat`), 플러그인 메타데이터 3건(`Installed elsewhere`, `Version: ${0}`, `Scope: ${0}`), 사용량 표시(`${0} spent`) 총 35건 반영
+
+### 변경
+- `PATCHER_VERSION` 및 `meta.dictVersion`을 `1.1.7`로, `meta.sourceVersion`을 `2.1.351`로 갱신
+
 ## [1.1.6] - 2026-12-16
 
 ### 추가

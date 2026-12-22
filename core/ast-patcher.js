@@ -11,10 +11,12 @@ const UI_PROP_KEYS = new Set([
   "placeholder",
   "placeHolder",
   "aria-label",
+  "aria-description",
   "aria-placeholder",
   "aria-roledescription",
   "ariaLabel",
   "tooltip",
+  "closeTooltip",
   "heading",
   "subtitle",
   "sublabel",
@@ -25,6 +27,9 @@ const UI_PROP_KEYS = new Set([
   "warningMessage",
   "confirmLabel",
   "cancelLabel",
+  "closeLabel",
+  "signInLabel",
+  "copyLabel",
   "submitLabel",
   "actionLabel",
   "buttonLabel",
@@ -308,6 +313,7 @@ function isInsideUnsafeContext(node, ancestors) {
       if (anc.type === "SwitchCase" && anc.test === child) return true;
       if (anc.type === "MemberExpression" && anc.property === child && anc.computed) return true;
       if (anc.type === "Property" && anc.key === child) return true;
+      if (anc.type === "TaggedTemplateExpression" && anc.quasi === child) return true;
     }
 
     if (
@@ -743,8 +749,11 @@ function patchJsBundle(code, dictSection, options = {}) {
       classifyUiContext(node, ancestors) ||
       (node.type === "Literal" && uiBoundConstants.has(node) ? "const:ui-dialog" : null);
 
-    if (node.type === "Literal") {
-      const val = node.value;
+    if (node.type === "Literal" || (node.type === "TemplateLiteral" && node.expressions.length === 0)) {
+      const val =
+        node.type === "Literal"
+          ? node.value
+          : (node.quasis[0].value.cooked ?? node.quasis[0].value.raw);
       let tr = null;
       if (ctx) {
         if (Object.prototype.hasOwnProperty.call(strictDict, val)) {
@@ -879,8 +888,11 @@ function extractUntranslatedJs(code, dictSection) {
       (node.type === "Literal" && uiBoundConstants.has(node) ? "const:ui-dialog" : null);
     if (!ctx) return;
 
-    if (node.type === "Literal") {
-      const val = node.value;
+    if (node.type === "Literal" || (node.type === "TemplateLiteral" && node.expressions.length === 0)) {
+      const val =
+        node.type === "Literal"
+          ? node.value
+          : (node.quasis[0].value.cooked ?? node.quasis[0].value.raw);
       if (looksLikeNoise(val)) return;
       if (!Object.prototype.hasOwnProperty.call(strictDict, val) && !Object.prototype.hasOwnProperty.call(anyDict, val)) {
         if (!untranslated.has(val)) untranslated.set(val, ctx);

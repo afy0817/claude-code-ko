@@ -2,6 +2,21 @@
 
 이 파일은 `claude-code-ko` 확장의 주요 변경 사항을 기록합니다.
 
+## [1.1.8] - 2026-12-22
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.354** 기준 신규 · 변경 미번역 문구 113건 반영 및 2건 승격 (`data/translations.json` 3,746개 → 3,859개 항목)
+  - `package.json`: `claudeCode.systemNotifications` 운영 체제 알림 설정 설명 1건 반영 (총 164건 치환, 미번역 0건)
+  - `extension.js`: 잠금 상태에서 음성 요청 허용 경고 모달(제목 · 상세 본문 · `Allow` 버튼 쌍 치환) 3건, 세션 사본 로그인 불일치 안내 1건, CA 인증서 오류 개정 문구, 음성 통화 세션 기본 제목(`Voice call`), Git 원격 저장소 가져오기 차단 오류 5건, 세션 자동 삭제 기간 안내(`1 day`, `${0} days`, 기본·사용자 지정 안내) 4건 및 알림 버튼(`Open Settings`, `Learn More`) 2건, 원격 창 Claude Code Voice 설치·호환성·Windows 마이크·무응답 오류 7건, 피드백 전송 로그인 전환·읽기 실패 사유 2건 총 26건 반영
+  - `webview/index.js`: OS 시스템 알림 3건(`Claude needs your answer.`, `Claude is ready for your next message.`, `Claude Code stopped unexpectedly.`), 아티팩트 권한 질문 5건, 샌드박스 소켓·경로·Docker·허용 상태·차단 안내·버튼(`Always`, `Once`, `Socket`, `Path`, `Blocked `, `The sandbox blocked ${0}` 등) 15건, 세션 분기 선택 모달(`Where do you want to continue?`, `Fork and stay`, `Fork and move` 등) 및 분기 진행·오류·열기 버튼 안내 12건, 분기 불가 안내 2건(`Claude is still working…`, `There is nothing to fork yet.`)을 `webview.any`로 승격, 로그인 전환·만료 안내 및 Anthropic Console(API 키) 로그인 개편 문구 9건, 미전송 텍스트 복사·위쪽 화살표 복원·호스트 무응답 안내 5건, `crossSessionInbound` 설정 안내 3건 및 stdio 실패 로그 힌트 1건, 음성 통화 종료·잠금 중 음성 요청 설정·음성 안내 배너 5건, 세션 보관 기간 안내 및 링크 4건, 사용량 초기화(`resets `, `Use your reset`), 마켓플레이스 미추가 안내 2건, 명령 결과 의미(`Condition is false`, `Files differ`)·긴 출력·시간 초과·브랜치 표시·되감기·받아쓰기·추론 강도 슬라이더·접근성 설명·백그라운드 메시지 훅 차단 안내 등 총 86건 추가 반영
+
+### 변경
+- `PATCHER_VERSION` 및 `meta.dictVersion`을 `1.1.8`로, `meta.sourceVersion`을 `2.1.354`로 갱신
+
+### 수정
+- **UI 속성 탐지 확장**: `core/ast-patcher.js`의 `UI_PROP_KEYS`에 `closeTooltip`, `closeLabel`, `aria-description`, `signInLabel`, `copyLabel` 5개 속성을 추가해 배너 닫기 툴팁(`Dismiss`, `Dismiss warning`, `Disconnect browser` 등)과 플러그인 다이얼로그 닫기 버튼(`Close`, `Cancel`)의 미치환 누락을 해결
+- **표현식 없는 백틱 템플릿 리터럴 지원 및 태그 템플릿 보호**: `core/ast-patcher.js`에서 보간 표현식이 없는 `TemplateLiteral`도 `Literal`과 동일하게 AST 치환·미번역 추출하도록 보강하고, `TaggedTemplateExpression`의 `quasi`는 안전 필터로 제외
+
 ## [1.1.7] - 2026-12-17
 
 ### 추가

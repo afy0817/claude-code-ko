@@ -348,7 +348,7 @@ function isInsideUnsafeContext(node, ancestors) {
   return false;
 }
 
-function classifyUiContext(node, ancestors) {
+function classifyUiContext(node, ancestors, dialogWrappers = null) {
   let curr = node;
   for (let i = ancestors.length - 1; i >= 0; i--) {
     const anc = ancestors[i];
@@ -391,6 +391,21 @@ function classifyUiContext(node, ancestors) {
       if (cname && UI_CALL_METHODS.has(cname)) {
         return `call:${cname}`;
       }
+      if (
+        dialogWrappers &&
+        anc.type === "CallExpression" &&
+        anc.callee.type === "Identifier" &&
+        dialogWrappers.has(anc.callee.name)
+      ) {
+        const wrapper = dialogWrappers.get(anc.callee.name);
+        const argIdx = anc.arguments.indexOf(curr);
+        if (
+          wrapper.uiParamIndices.has(argIdx) ||
+          (wrapper.restStartIndex !== null && argIdx >= wrapper.restStartIndex)
+        ) {
+          return `call-wrapper:${anc.callee.name}`;
+        }
+      }
       return null;
     }
 
@@ -415,18 +430,200 @@ const UI_DIALOG_METHODS = new Set([
   "showNotification",
 ]);
 
-function findPairedComparisons(ast) {
+function walkWithinFunction(node, fn) {
+  if (!node || typeof node !== "object") return;
+  fn(node);
+  for (const k of Object.keys(node)) {
+    if (k === "start" || k === "end" || k === "loc") continue;
+    const v = node[k];
+    const visit = (child) => {
+      if (!child || typeof child.type !== "string") return;
+      if (
+        child.type === "FunctionDeclaration" ||
+        child.type === "FunctionExpression" ||
+        child.type === "ArrowFunctionExpression"
+      ) {
+        return;
+      }
+      walkWithinFunction(child, fn);
+    };
+    if (Array.isArray(v)) {
+      for (const item of v) visit(item);
+    } else {
+      visit(v);
+    }
+  }
+}
+
+function findDialogWrappers(ast) {
+  const candidates = new Map();
+  const blockedNames = new Set();
+
+  walk(ast, [], (node) => {
+    if (node.type === "FunctionDeclaration" && node.id?.type === "Identifier") {
+      const name = node.id.name;
+      if (candidates.has(name)) blockedNames.add(name);
+      else candidates.set(name, node);
+      for (const p of node.params || []) {
+        walk(p, [], (pn) => {
+          if (pn.type === "Identifier") blockedNames.add(pn.name);
+        });
+      }
+    } else if (node.type === "VariableDeclarator" && node.id.type === "Identifier") {
+      const name = node.id.name;
+      if (
+        !candidates.has(name) &&
+        node.init &&
+        (node.init.type === "FunctionExpression" || node.init.type === "ArrowFunctionExpression")
+      ) {
+        candidates.set(name, node.init);
+      } else {
+        blockedNames.add(name);
+      }
+    } else if (node.type === "FunctionExpression" || node.type === "ArrowFunctionExpression") {
+      if (node.id?.type === "Identifier") blockedNames.add(node.id.name);
+      for (const p of node.params || []) {
+        walk(p, [], (pn) => {
+          if (pn.type === "Identifier") blockedNames.add(pn.name);
+        });
+      }
+    } else if (node.type === "ClassDeclaration" || node.type === "ClassExpression") {
+      if (node.id?.type === "Identifier") blockedNames.add(node.id.name);
+    } else if (node.type === "CatchClause" && node.param) {
+      walk(node.param, [], (pn) => {
+        if (pn.type === "Identifier") blockedNames.add(pn.name);
+      });
+    } else if (
+      node.type === "ImportSpecifier" ||
+      node.type === "ImportDefaultSpecifier" ||
+      node.type === "ImportNamespaceSpecifier"
+    ) {
+      if (node.local?.type === "Identifier") blockedNames.add(node.local.name);
+    } else if (node.type === "AssignmentExpression" && node.left.type === "Identifier") {
+      blockedNames.add(node.left.name);
+    }
+  });
+
+  for (const name of blockedNames) candidates.delete(name);
+
+  const wrappers = new Map();
+
+  for (const [name, fnNode] of candidates.entries()) {
+    const paramByName = new Map();
+    for (let i = 0; i < fnNode.params.length; i++) {
+      const p = fnNode.params[i];
+      if (p.type === "Identifier") paramByName.set(p.name, { index: i, isRest: false });
+      else if (p.type === "RestElement" && p.argument.type === "Identifier") {
+        paramByName.set(p.argument.name, { index: i, isRest: true });
+      }
+    }
+    if (paramByName.size === 0) continue;
+
+    const dialogCalls = [];
+    walkWithinFunction(fnNode.body, (n) => {
+      if (n.type === "CallExpression") {
+        const cname = getCalleeName(n);
+        if (cname && UI_DIALOG_METHODS.has(cname)) dialogCalls.push({ cname, node: n });
+      }
+    });
+    if (dialogCalls.length !== 1) continue;
+
+    const { cname, node: dialogCall } = dialogCalls[0];
+    const paramRefCounts = new Map();
+    walkWithinFunction(fnNode.body, (n) => {
+      if (n.type === "Identifier" && paramByName.has(n.name)) {
+        paramRefCounts.set(n.name, (paramRefCounts.get(n.name) || 0) + 1);
+      }
+    });
+    const isSingleForward = (name) => paramByName.has(name) && paramRefCounts.get(name) === 1;
+
+    const uiParamIndices = new Set();
+    const buttonParamIndices = new Set();
+    let restStartIndex = null;
+    let buttonRestStartIndex = null;
+
+    for (let argIdx = 0; argIdx < dialogCall.arguments.length; argIdx++) {
+      const arg = dialogCall.arguments[argIdx];
+      if (arg.type === "Identifier" && isSingleForward(arg.name)) {
+        const info = paramByName.get(arg.name);
+        if (!info.isRest) {
+          uiParamIndices.add(info.index);
+          if (cname !== "showQuickPick" && argIdx >= 1) buttonParamIndices.add(info.index);
+        }
+      } else if (arg.type === "SpreadElement" && arg.argument.type === "Identifier" && isSingleForward(arg.argument.name)) {
+        const info = paramByName.get(arg.argument.name);
+        if (info.isRest) {
+          restStartIndex = info.index;
+          if (cname !== "showQuickPick" && argIdx >= 1) buttonRestStartIndex = info.index;
+        }
+      } else if (arg.type === "ObjectExpression") {
+        for (const prop of arg.properties) {
+          if (prop.type === "Property" && !prop.computed && prop.value.type === "Identifier" && isSingleForward(prop.value.name)) {
+            const pk = getPropName(prop);
+            const info = paramByName.get(prop.value.name);
+            if (pk && UI_PROP_KEYS.has(pk) && !info.isRest) {
+              uiParamIndices.add(info.index);
+            }
+          }
+        }
+      }
+    }
+
+    if (uiParamIndices.size === 0 && restStartIndex === null) continue;
+
+    const unwrapAwait = (expr) => (expr?.type === "AwaitExpression" ? expr.argument : expr);
+    let returnsDialogResult = false;
+    if (fnNode.body.type !== "BlockStatement") {
+      returnsDialogResult = unwrapAwait(fnNode.body) === dialogCall;
+    } else {
+      const resultVars = new Set();
+      walkWithinFunction(fnNode.body, (n) => {
+        if (n.type === "ReturnStatement" && unwrapAwait(n.argument) === dialogCall) {
+          returnsDialogResult = true;
+        } else if (n.type === "VariableDeclarator" && n.id.type === "Identifier" && unwrapAwait(n.init) === dialogCall) {
+          resultVars.add(n.id.name);
+        }
+      });
+      if (!returnsDialogResult && resultVars.size > 0) {
+        walkWithinFunction(fnNode.body, (n) => {
+          if (n.type === "ReturnStatement" && n.argument?.type === "Identifier" && resultVars.has(n.argument.name)) {
+            returnsDialogResult = true;
+          }
+        });
+      }
+    }
+
+    wrappers.set(name, {
+      cname,
+      uiParamIndices,
+      restStartIndex,
+      buttonParamIndices,
+      buttonRestStartIndex,
+      returnsDialogResult,
+    });
+  }
+
+  return wrappers;
+}
+
+function findPairedComparisons(ast, dialogWrappers = null) {
   const pairedLiterals = new Set();
 
   walk(ast, [], (node, ancestors) => {
     if (node.type !== "CallExpression") return;
     const cname = getCalleeName(node);
-    if (!cname || !UI_DIALOG_METHODS.has(cname)) {
+    const wrapper =
+      dialogWrappers && node.callee.type === "Identifier" && dialogWrappers.has(node.callee.name)
+        ? dialogWrappers.get(node.callee.name)
+        : null;
+    const isDirectDialog = Boolean(cname && UI_DIALOG_METHODS.has(cname));
+    const isReturningWrapper = Boolean(wrapper && wrapper.returnsDialogResult);
+    if (!isDirectDialog && !isReturningWrapper) {
       return;
     }
 
     const btnLiterals = [];
-    if (cname === "showQuickPick") {
+    if (isDirectDialog && cname === "showQuickPick") {
       walk(node.arguments[0], [], (n, ancs) => {
         if (n.type === "Literal" && typeof n.value === "string") {
           const p = ancs[ancs.length - 1];
@@ -438,8 +635,18 @@ function findPairedComparisons(ast) {
           }
         }
       });
-    } else {
+    } else if (isDirectDialog) {
       for (let idx = 1; idx < node.arguments.length; idx++) {
+        walk(node.arguments[idx], [], (n) => {
+          if (n.type === "Literal" && typeof n.value === "string") btnLiterals.push(n);
+        });
+      }
+    } else if (isReturningWrapper) {
+      for (let idx = 0; idx < node.arguments.length; idx++) {
+        const isBtnArg =
+          wrapper.buttonParamIndices.has(idx) ||
+          (wrapper.buttonRestStartIndex !== null && idx >= wrapper.buttonRestStartIndex);
+        if (!isBtnArg) continue;
         walk(node.arguments[idx], [], (n) => {
           if (n.type === "Literal" && typeof n.value === "string") btnLiterals.push(n);
         });
@@ -470,7 +677,7 @@ function findPairedComparisons(ast) {
   return pairedLiterals;
 }
 
-function findUiBoundConstants(ast) {
+function findUiBoundConstants(ast, dialogWrappers = null) {
   const decls = new Map();
   const blockedNames = new Set();
 
@@ -556,6 +763,19 @@ function findUiBoundConstants(ast) {
         const cname = getCalleeName(anc);
         if (cname && UI_DIALOG_METHODS.has(cname)) {
           isUiArg = true;
+        } else if (
+          dialogWrappers &&
+          anc.callee.type === "Identifier" &&
+          dialogWrappers.has(anc.callee.name)
+        ) {
+          const wrapper = dialogWrappers.get(anc.callee.name);
+          const argIdx = anc.arguments.indexOf(curr);
+          if (
+            wrapper.uiParamIndices.has(argIdx) ||
+            (wrapper.restStartIndex !== null && argIdx >= wrapper.restStartIndex)
+          ) {
+            isUiArg = true;
+          }
         }
       } else if (anc.type === "BinaryExpression" && ["===", "!==", "==", "!="].includes(anc.operator)) {
         isEqCmp = true;
@@ -721,8 +941,9 @@ function patchJsBundle(code, dictSection, options = {}) {
   const runtimeSlashDict = options.runtimeSlashDict || null;
 
   const ast = parseJs(code);
-  const pairedComparisons = findPairedComparisons(ast);
-  const uiBoundConstants = findUiBoundConstants(ast);
+  const dialogWrappers = findDialogWrappers(ast);
+  const pairedComparisons = findPairedComparisons(ast, dialogWrappers);
+  const uiBoundConstants = findUiBoundConstants(ast, dialogWrappers);
 
   const replacements = [];
   let replacedStrict = 0;
@@ -746,7 +967,7 @@ function patchJsBundle(code, dictSection, options = {}) {
     if (isInsideUnsafeContext(node, ancestors)) return;
 
     const ctx =
-      classifyUiContext(node, ancestors) ||
+      classifyUiContext(node, ancestors, dialogWrappers) ||
       (node.type === "Literal" && uiBoundConstants.has(node) ? "const:ui-dialog" : null);
 
     if (node.type === "Literal" || (node.type === "TemplateLiteral" && node.expressions.length === 0)) {
@@ -875,7 +1096,8 @@ function extractUntranslatedJs(code, dictSection) {
   const strictDict = dictSection?.strict || {};
   const anyDict = dictSection?.any || {};
   const ast = parseJs(code);
-  const uiBoundConstants = findUiBoundConstants(ast);
+  const dialogWrappers = findDialogWrappers(ast);
+  const uiBoundConstants = findUiBoundConstants(ast, dialogWrappers);
   const untranslated = new Map();
 
   walk(ast, [], (node, ancestors) => {
@@ -884,7 +1106,7 @@ function extractUntranslatedJs(code, dictSection) {
     if (isInsideUnsafeContext(node, ancestors)) return;
 
     const ctx =
-      classifyUiContext(node, ancestors) ||
+      classifyUiContext(node, ancestors, dialogWrappers) ||
       (node.type === "Literal" && uiBoundConstants.has(node) ? "const:ui-dialog" : null);
     if (!ctx) return;
 
@@ -1012,6 +1234,7 @@ module.exports = {
   templateToPattern,
   classifyUiContext,
   isInsideUnsafeContext,
+  findDialogWrappers,
   findPairedComparisons,
   findUiBoundConstants,
   looksLikeNoise,

@@ -2,6 +2,19 @@
 
 이 파일은 `claude-code-ko` 확장의 주요 변경 사항을 기록합니다.
 
+## [1.1.9] - 2026-12-23
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.356** 대응 및 미치환 UI 문구 보강 (`data/translations.json` 3,859개 → 3,863개 항목, `webview` 21건 승격)
+  - `extension.js`: 세션 자동 보관 알림에서 영어로 남던 기간·개수 조각 4건(`${0} sessions`, `with no recent activity`, `with no activity in the last day`, `with no activity in the last ${0} days`) 번역 추가
+  - `webview/index.js`: `strict` 버킷에 머물러 변수·배열·헬퍼 호출·기본값 위치에서 치환되지 않던 21건(`Runs what it judges lower-risk, blocks the rest, rarely asks`, `Open transcript`, `Remove bookmark`, `Replaces every match in the file.`, `Click to expand`, `Session paused`, `Started by ${0}`, `exit code ${0}`, `Cloud gateway`, `MCP tool`, `Not loaded`, `Trying again…`, `Authenticating…`, `browser tab`, `Show more`, `Show less`, `No output`, `Empty file`, `Not applied`, `Learn more`, `New group`)을 `webview.any`로 승격
+
+### 변경
+- `PATCHER_VERSION` 및 `meta.dictVersion`을 `1.1.9`로, `meta.sourceVersion`을 `2.1.356`으로 갱신
+
+### 수정
+- **대화상자 래퍼 함수 AST 자동 탐지 추가**: `core/ast-patcher.js`에 `findDialogWrappers`를 추가해 `showWarningMessage` · `showErrorMessage` · `showInformationMessage` · `showQuickPick` · `showNotification`을 감싸는 래퍼 함수의 순수 포워딩 인자와 반환값 버튼 비교식을 자동 인식하도록 보강해, `extension.js` 세션 삭제 확인 · 불가 경고 모달 8건과 `Delete` 버튼 비교식 쌍 치환 누락을 해결
+
 ## [1.1.8] - 2026-12-22
 
 ### 추가

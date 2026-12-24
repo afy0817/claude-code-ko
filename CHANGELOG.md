@@ -2,6 +2,21 @@
 
 이 파일은 `claude-code-ko` 확장의 주요 변경 사항을 기록합니다.
 
+## [1.1.10] - 2026-12-24
+
+### 추가
+- 공식 `anthropic.claude-code` **v2.1.358** 대응 및 미치환 · 반한글 UI 문구 대규모 보강 (`data/translations.json` 3,863개 → 4,077개 항목, 신규 214건 추가 · `webview` 7건 승격 · 상위 템플릿 3건 문맥 보정)
+  - `extension.js`: 실행 파일 오류(`file not found`, `permission denied`, `not a program this computer can run`), 프로세스 종료·저장 실패 상세 사유(`timed out after ${0}s`, `exited with code ${0}`, `killed by ${0}`, `more than 1 MB of output`, `stopped unexpectedly` 등), 디스크 할당량·용량 부족, 초기화 훅 미완료 반한글 조각(`which had not finished`, `none of which had finished`, `this hook`, `these hooks`), 설정 저장 대상(`the hook`, `the memory setting`, `the skill state`, `the Claude in Chrome setting`, `the sandbox setting`, `the permission rule`), 세션 간 메시지 자동 전달 안내, 피드백 제출 실패 사유 11건, Diff 비교 건너뜀 사유 4건 등 총 43건 반영 (`extension.js` 치환 497건 → 545건)
+  - `webview/index.js`: AST 패처 보강으로 새로 드러난 훅 명령어 설정 폼(`Shell`, `Arguments (JSON array, optional; no shell when set)`, `bash where available, PowerShell on Windows without Git Bash`), 편집기 저장 토스트(`Opened in the editor. Choose where to save it.`, `Couldn’t save the file: ${0}`), 자동 모드 불가 시 계획 승인 거부 알림, 텍스트 선택 안내, 전체 보관 해제(`Unarchive all ${0} sessions`), 스킬 `on` 상태 설명 2건, 사용자 지정 출력 스타일 위저드(`Diagrams first` 등 `name` 단계 포함), 진행 상태 말줄임표 9건 추가(`Thinking...`, `Compacting…`, `Deleting…`, `Transcribing…`, `Uninstalling…`, `Working…`, `checking…`, `Moving…`, `Sending…`) 및 5건 `webview.any` 승격(`Stopping…`, `Saving…`, `Removing…`, `Updating…`, `Installing…`), 설정 출처·범위(`this project (just you)` · `shared project settings` 등), Fable·사용량 크레딧·주간 한도·초기화 조각, 세션 간 메시지 보류·삭제 사유, 모드 전환·크기·파일·인증 방식·Diff·중첩 에이전트 상태, 플러그인·마켓플레이스 관리 안내, Claude in Chrome 권한 요청 동작 설명 20건 등 총 171건 추가 (`webview/index.js` 치환 3,240건 → 3,450건)
+
+### 변경
+- `PATCHER_VERSION` 및 `meta.dictVersion`을 `1.1.10`으로, `meta.sourceVersion`을 `2.1.358`로 갱신
+- 코드 되감기 건너뜀 안내 및 마켓플레이스 제거 시 설치된 플러그인 안내 3건의 상위 템플릿을 내부 조각 번역과 자연스럽게 호응하도록 보정
+
+### 수정
+- **React 컴포넌트 prop 기본값(`AssignmentPattern`) 인식 추가**: `core/ast-patcher.js`의 `classifyUiContext`가 구조분해 파라미터 기본값(`closeTooltip="Close"`, `closeLabel="Skip"`, `closeLabel="Cancel"`, `label="Remove"`, `busyLabel="Removing…"` 등)을 UI 컨텍스트로 인식하도록 보강하고 `UI_PROP_KEYS`에 `busyLabel`, `learnMoreLabel`, `wordsIfEmpty` 3개 속성을 추가
+- **금지 속성(`FORBIDDEN_PROP_KEYS` · `on*`)의 과도한 조상 차단 수정**: `isInsideUnsafeContext`가 `name`, `command`, `action`, `status`, `onClick`, `onSelect`, `fill` 같은 조상 프로퍼티 내부의 중첩 UI 객체(`Mr.name`, `dM.command`, `Unarchive session`)와 이벤트 콜백 안의 토스트·알림까지 차단하던 문제를 수정해 직속 프로퍼티 값에만 적용(`style`, `contains`, `variants`는 조상 차단 유지)하고, 이벤트 핸들러 판별을 `pk.startsWith("on")`에서 `/^on[A-Z]/`로 정교화해 `on:` 키의 스킬·조직 정책 설명 누락을 해결
+
 ## [1.1.9] - 2026-12-23
 
 ### 추가

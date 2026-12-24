@@ -28,6 +28,8 @@ const UI_PROP_KEYS = new Set([
   "confirmLabel",
   "cancelLabel",
   "closeLabel",
+  "busyLabel",
+  "learnMoreLabel",
   "signInLabel",
   "copyLabel",
   "submitLabel",
@@ -63,7 +65,10 @@ const UI_PROP_KEYS = new Set([
   "alt",
   "badgeText",
   "statusText",
+  "wordsIfEmpty",
 ]);
+
+const ANCESTOR_FORBIDDEN_PROPS = new Set(["style", "contains", "variants"]);
 
 const FORBIDDEN_PROP_KEYS = new Set([
   "id",
@@ -299,6 +304,7 @@ function walk(node, ancestors, fn) {
 
 function isInsideUnsafeContext(node, ancestors) {
   let directExpr = true;
+  let directPropExpr = true;
   for (let i = ancestors.length - 1; i >= 0; i--) {
     const anc = ancestors[i];
     const child = i === ancestors.length - 1 ? node : ancestors[i + 1];
@@ -316,11 +322,28 @@ function isInsideUnsafeContext(node, ancestors) {
       if (anc.type === "TaggedTemplateExpression" && anc.quasi === child) return true;
     }
 
+    if (anc.type === "Property" && anc.value === child) {
+      const pk = getPropName(anc);
+      if (pk) {
+        if (ANCESTOR_FORBIDDEN_PROPS.has(pk)) return true;
+        if (directPropExpr && (FORBIDDEN_PROP_KEYS.has(pk) || pk.startsWith("data-") || /^on[A-Z]/.test(pk))) {
+          return true;
+        }
+      }
+    }
+
     if (
       anc.type !== "ConditionalExpression" &&
       anc.type !== "LogicalExpression"
     ) {
       directExpr = false;
+    }
+    if (
+      anc.type !== "ConditionalExpression" &&
+      anc.type !== "LogicalExpression" &&
+      anc.type !== "ArrayExpression"
+    ) {
+      directPropExpr = false;
     }
 
     if (
@@ -338,12 +361,6 @@ function isInsideUnsafeContext(node, ancestors) {
       const cname = getCalleeName(anc);
       if (cname && LOG_OR_CODE_CALLEES.has(cname)) return true;
     }
-    if (anc.type === "Property" && anc.value === child) {
-      const pk = getPropName(anc);
-      if (pk && (FORBIDDEN_PROP_KEYS.has(pk) || pk.startsWith("data-") || pk.startsWith("on"))) {
-        return true;
-      }
-    }
   }
   return false;
 }
@@ -354,6 +371,10 @@ function classifyUiContext(node, ancestors, dialogWrappers = null) {
     const anc = ancestors[i];
 
     if (anc.type === "ArrayExpression") {
+      curr = anc;
+      continue;
+    }
+    if (anc.type === "AssignmentPattern" && anc.right === curr) {
       curr = anc;
       continue;
     }
